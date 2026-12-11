@@ -3,10 +3,31 @@
   <channel>
     <title>YHSome的神秘空间</title>
     <link>https://example.com</link>
-    <description>书山有径勤为路，学海无涯苦作舟</description>
+    <description>书山有路勤为径，学海无涯苦作舟</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Sep 2026 17:51:12 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 02:26:47 +0800</lastBuildDate>
     <atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>114次训练</title>
+      <link>https://example.com/posts/第114次周练.html</link>
+      <description>114次训练 总览 题号 难度 题目 核心知识点 复杂度 A 入门（100） 排序文明 排序 $O(n\log n)$ B 入门（200） 三进制文明 进制转换 $O(\lvert s\rvert)$ C 普及-（200） 数位数文明 对数求位数 $O(1)$ D 普及-（200） 括号文明 栈 $O(\lvert s\rvert)$…</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://example.com/posts/第114次周练.html</guid>
+    </item>
+    <item>
+      <title>第 110 次训练 · 题解</title>
+      <link>https://example.com/posts/第110次周练.html</link>
+      <description>第 110 次训练 · 题解 题目总览 题号 难度 题目 核心知识点 复杂度 A 入门（100） 两数之和 输入输出、long long $O(1)$ B 普及-（200） 两数之和（逆序存储） 数字反转、long long $O(\log A+\log B)$ C 普及-（200） 两数之和 暴力…</description>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://example.com/posts/第110次周练.html</guid>
+    </item>
+    <item>
+      <title>第 104 次训练 · 题解</title>
+      <link>https://example.com/posts/第104次周练.html</link>
+      <description>新生周赛 · ABC 七题题解 共 7 题，难度 100 / 100 / 200 / 200 / 200 / 300 / 475，全部选自 AtCoder ABC 真题。 每题给出思路、复杂度与 C++ 参考实现；完整的三语言代码见各题 problem.md。 题目总览 题号 难度 题目 核心知识点…</description>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 +0800</pubDate>
+      <guid isPermaLink="true">https://example.com/posts/第104次周练.html</guid>
+    </item>
     <item>
       <title>算法竞赛平台操作指南</title>
       <link>https://example.com/posts/算法竞赛平台操作指南.html</link>
@@ -125,27 +146,6 @@
       <description>概述 OpenBlogger 是一个轻量级静态博客渲染引擎。Markdown 写文章，Python 一键生成完整站点。 与 Hexo、Hugo 等传统静态站点生成器的最大区别：模板自包含。每一个 HTML 模板都是完整的——CSS 内联在 &lt;style&gt; 里，JS 内联在 &lt;script&gt; 里，不依…</description>
       <pubDate>Fri, 19 Jun 2026 00:00:00 +0800</pubDate>
       <guid isPermaLink="true">https://example.com/posts/OpenBlogger-静态博客渲染框架介绍与使用指南.html</guid>
-    </item>
-    <item>
-      <title>Claude 期末复习 Skill：把 PPT/PDF/Word 扔给 AI，生成可视化讲义</title>
-      <link>https://example.com/posts/Claude期末复习Skill.html</link>
-      <description>这是什么 一个 Claude Code Skill，专为期末复习设计。你只需要把老师的课件（PPT、PDF、Word 等格式）丢给它，它就能自动识别内容、提取知识点、生成一套可视化的复习讲义。 为什么做这个 期末复习最痛苦的事不是背书——是整理资料。 老师发的 PPT 几十页、课本 PDF 几百页、…</description>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://example.com/posts/Claude期末复习Skill.html</guid>
-    </item>
-    <item>
-      <title>颂 YHSome 与 OpenBlogger：一个划时代的博客方案诞生记</title>
-      <link>https://example.com/posts/颂-YHSome与OpenBlogger.html</link>
-      <description>引言：厌倦了 Hexo 的那一天 那是一个平凡的下午。YHSome 像往常一样打开了他的 Hexo 博客——那个陪伴了他整个高中时代的静态站点生成器。hexo generate，等待。hexo deploy，等待。主题配置两百行，插件依赖三十个。他忽然意识到：他已经花在折腾博客框架上的时间，远远超过…</description>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://example.com/posts/颂-YHSome与OpenBlogger.html</guid>
-    </item>
-    <item>
-      <title>这是一个用户输入的模板</title>
-      <link>https://example.com/posts/模板.html</link>
-      <description>(除上述三行外，剩下的内容均为正文，如有更多的变量，用户须在最上方声明（另外用户页可以不输入，则渲染时自动按照当前时间作为博文时间、以及正文第一行作为标题）)</description>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0800</pubDate>
-      <guid isPermaLink="true">https://example.com/posts/模板.html</guid>
     </item>
   </channel>
 </rss>

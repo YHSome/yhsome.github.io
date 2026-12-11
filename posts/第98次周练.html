@@ -1,483 +1,62 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="../images/favicon.jpg">
-    <meta name="x-viewer-page-id" content="61">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>(function(){var s=localStorage.getItem('blog-theme');if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}})();</script>
-    <title>ABC 98th 题单 · 详细题解 — YHSome的神秘空间</title>
-    <style>
-        :root {
-            --bg: #fdfbf7; --card-bg: #ffffff; --text: #2c2416; --text-secondary: #6b5e4a;
-            --accent: #b1743e; --accent-hover: #8b5a2e; --border: #e5ddd0; --tag-bg: #f5efe3;
-            --code-bg: #f4f0e8; --shadow: 0 1px 3px rgba(44,36,22,0.06);
-            --shadow-hover: 0 8px 24px rgba(44,36,22,0.12); --radius: 10px;
-            --max-width: 1150px; --sidebar-width: 210px; --danmaku-width: 190px;
-            --nav-blur: blur(12px); --particle-color: 180,160,140;
-        }
-        html.dark {
-            --bg: #1a1a1f; --card-bg: #25252b; --text: #d4d0c8; --text-secondary: #9a9488;
-            --accent: #d4945a; --accent-hover: #e8a86e; --border: #36363d;
-            --tag-bg: #2e2e35; --code-bg: #2e2e35;
-            --shadow: 0 1px 3px rgba(0,0,0,0.2); --shadow-hover: 0 8px 24px rgba(0,0,0,0.35);
-            --particle-color: 120,110,100;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-            background: var(--bg); color: var(--text); line-height: 1.7;
-            min-height: 100vh; display: flex; flex-direction: column;
-            transition: background 0.4s, color 0.4s;
-        }
-
-        #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; }
-        html.dark #particles { opacity: 0.25; }
-
-        /* ── 阅读进度条 ── */
-        .reading-progress {
-            position: fixed; top: 0; left: 0; height: 3px;
-            background: linear-gradient(90deg, var(--accent), #d4945a);
-            z-index: 1000; width: 0%;
-            transition: width 0.1s linear;
-            border-radius: 0 2px 2px 0;
-        }
-
-        .navbar {
-            background: var(--card-bg); border-bottom: 1px solid var(--border);
-            padding: 0 1.5rem; position: sticky; top: 0; z-index: 100;
-            box-shadow: var(--shadow); transition: background 0.4s, border 0.4s;
-            backdrop-filter: var(--nav-blur);
-            background: color-mix(in srgb, var(--card-bg) 85%, transparent);
-        }
-        .navbar-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
-        .navbar .brand { font-size: 1.25rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; transition: color 0.3s; }
-        .navbar .brand:hover { color: var(--accent); }
-        .nav-links { display: flex; gap: 1.2rem; list-style: none; align-items: center; }
-        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--accent); }
-        .theme-toggle {
-            background: none; border: 1.5px solid var(--border); color: var(--text-secondary);
-            width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
-            font-size: 1rem; display: flex; align-items: center; justify-content: center;
-            transition: all 0.3s; margin-left: 0.25rem;
-        }
-        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); }
-
-        /* ── 文章头部 ── */
-        .article-header {
-            text-align: center; padding: 3.5rem 1.5rem 1.5rem;
-            max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1;
-        }
-        .article-header h1 {
-            font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em;
-            line-height: 1.3; margin-bottom: 1rem;
-            font-family: "Georgia","Noto Serif SC","Source Han Serif SC",serif;
-        }
-        .article-meta { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-secondary); }
-        .article-meta .meta-divider { width: 4px; height: 4px; background: var(--border); border-radius: 50%; transition: background 0.4s; }
-        .article-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; margin-top: 0.75rem; }
-        .article-tags .tag {
-            display: inline-block; background: var(--tag-bg); color: var(--accent);
-            font-size: 0.8rem; padding: 0.22rem 0.75rem; border-radius: 100px;
-            text-decoration: none; transition: all 0.3s;
-        }
-        .article-tags .tag:hover { background: var(--accent); color: #fff; transform: translateY(-1px); }
-
-        /* ── 正文 ── */
-        .article-content { padding: 0 0 1.5rem; }
-        .prose { font-size: 1.08rem; line-height: 1.85; color: var(--text); }
-        .prose h1,.prose h2,.prose h3,.prose h4 {
-            margin-top: 2em; margin-bottom: 0.6em; font-weight: 700; line-height: 1.3;
-            font-family: "Georgia","Noto Serif SC","Source Han Serif SC",serif;
-        }
-        .prose h1 { font-size: 1.8rem; }
-        .prose h2 { font-size: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.3em; transition: border 0.4s; }
-        .prose h3 { font-size: 1.25rem; }
-        .prose h4 { font-size: 1.1rem; }
-        .prose p { margin-bottom: 1.2em; }
-        .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; transition: color 0.3s; }
-        .prose a:hover { color: var(--accent-hover); }
-        .prose strong { font-weight: 700; }
-        .prose blockquote {
-            margin: 1.5em 0; padding: 0.85rem 1.35rem;
-            border-left: 4px solid var(--accent);
-            background: var(--tag-bg); border-radius: 0 var(--radius) var(--radius) 0;
-            color: var(--text-secondary); transition: background 0.4s;
-        }
-        .prose blockquote p { margin-bottom: 0.5em; }
-        .prose blockquote p:last-child { margin-bottom: 0; }
-        .prose ul,.prose ol { margin: 1em 0; padding-left: 1.5em; }
-        .prose li { margin-bottom: 0.35em; }
-        .prose img, .prose video { max-width: 100%; height: auto; border-radius: var(--radius); margin: 1.5em 0; box-shadow: var(--shadow); }
-        .prose img { cursor: zoom-in; transition: transform 0.3s, box-shadow 0.3s; }
-        .prose img:hover { transform: scale(1.01); box-shadow: var(--shadow-hover); }
-        .prose hr { border: none; border-top: 2px solid var(--border); margin: 2em 0; transition: border 0.4s; }
-        .prose table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 0.95rem; }
-        .prose th,.prose td { border: 1px solid var(--border); padding: 0.6rem 1rem; text-align: left; transition: border 0.4s; }
-        .prose th { background: var(--tag-bg); font-weight: 600; transition: background 0.4s; }
-        .prose code {
-            background: var(--code-bg); padding: 0.15em 0.4em; border-radius: 4px;
-            font-size: 0.9em; font-family: "SF Mono","Fira Code","Consolas","Menlo",monospace;
-            color: var(--accent); transition: background 0.4s;
-        }
-        .prose pre {
-            background: #2c2416; color: #f5efe3; padding: 1.25rem 1.5rem;
-            border-radius: var(--radius); overflow-x: auto; margin: 1.5em 0;
-            font-size: 0.9rem; line-height: 1.6;
-        }
-        html.dark .prose pre { background: #111115; }
-        .prose pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
-
-        /* ── 文章导航 ── */
-        .article-nav { margin: 0 0 1.5rem; display: flex; justify-content: space-between; gap: 1rem; }
-        .article-nav a {
-            flex: 1; padding: 1.1rem 1.35rem; border: 1px solid var(--border);
-            border-radius: var(--radius); text-decoration: none; color: var(--text);
-            background: var(--card-bg);
-            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
-        }
-        .article-nav a:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); transform: translateY(-1px); }
-        .article-nav .nav-label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
-        .article-nav .nav-title { font-weight: 600; font-size: 0.95rem; }
-        .article-nav .nav-prev { text-align: left; }
-        .article-nav .nav-next { text-align: right; margin-left: auto; }
-        .article-nav .nav-end {
-            flex: 1; padding: 1.1rem 1.35rem; border: 1px solid var(--border);
-            border-radius: var(--radius); color: var(--text-secondary); opacity: 0.5;
-            cursor: default; transition: border 0.4s;
-        }
-
-        /* ── 返回顶部 ── */
-        .back-to-top {
-            position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
-            width: 44px; height: 44px; border-radius: 50%;
-            background: var(--card-bg); border: 2px solid var(--border);
-            color: var(--text-secondary); font-size: 1.2rem; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; transform: translateY(20px); pointer-events: none;
-            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
-            box-shadow: var(--shadow);
-        }
-        .back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-        .back-to-top:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-
-        .footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-secondary); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: auto; position: relative; z-index: 1; transition: border 0.4s; }
-        .footer span { color: var(--accent); }
-        .footer-stats {
-            display: flex; justify-content: center; align-items: center; gap: 0.6rem;
-            flex-wrap: wrap; margin-bottom: 0.4rem; font-size: 0.85rem; color: var(--text-secondary);
-        }
-        .footer-stats .stat { display: inline-flex; align-items: center; gap: 0.2rem; }
-        .footer-stats .stat strong { color: var(--accent); font-weight: 700; }
-        .footer-stats .stat-divider { color: var(--border); }
-
-        /* ── 评论区 ── */
-        .comment-section {
-            margin: 0 0 2rem; padding: 1.25rem 0 0;
-            border-top: 1px solid var(--border); transition: border 0.4s;
-        }
-        .comment-section h3 {
-            font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;
-            padding-bottom: 0.5rem; border-bottom: 2px solid var(--border);
-            transition: border 0.4s;
-        }
-        .comment-form { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
-        .comment-form .row { display: flex; gap: 0.7rem; }
-        .comment-form input, .comment-form textarea {
-            flex: 1; padding: 0.65rem 1rem; font-size: 0.95rem; font-family: inherit;
-            border: 1px solid var(--border); border-radius: var(--radius);
-            background: var(--card-bg); color: var(--text); outline: none;
-            transition: all 0.3s;
-        }
-        .comment-form input:focus, .comment-form textarea:focus {
-            border-color: var(--accent); box-shadow: 0 0 0 3px rgba(177,116,62,0.08);
-        }
-        .comment-form textarea { min-height: 100px; resize: vertical; }
-        .comment-form button {
-            align-self: flex-end; padding: 0.6rem 1.8rem;
-            background: var(--accent); color: #fff; border: none;
-            border-radius: 100px; font-size: 0.95rem; cursor: pointer;
-            transition: all 0.3s; font-weight: 600;
-        }
-        .comment-form button:hover { background: var(--accent-hover); transform: translateY(-1px); }
-        .comment-form button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-        .comment-list { display: flex; flex-direction: column; gap: 1rem; }
-        .comment-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 1rem 1.25rem;
-            transition: background 0.4s, border 0.4s;
-        }
-        .comment-card .comment-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 0.4rem; flex-wrap: wrap; gap: 0.5rem;
-        }
-        .comment-card .comment-author { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
-        .comment-card .comment-time { font-size: 0.8rem; color: var(--text-secondary); }
-        .comment-card .comment-body { font-size: 0.95rem; color: var(--text); line-height: 1.6; }
-        .comment-empty { text-align: center; color: var(--text-secondary); padding: 2rem 0; font-size: 0.95rem; }
-        .comment-error { text-align: center; color: #c44; padding: 1rem; font-size: 0.9rem; }
-
-        @media (max-width: 768px) {
-            :root { --content-width: 100%; --sidebar-width: 100%; --danmaku-width: 100%; }
-            body { font-size: 0.95rem; }
-            .navbar { padding: 0 0.8rem; }
-            .navbar .brand { font-size: 1.1rem; }
-            .nav-links { gap: 0.6rem; }
-            .nav-links a { font-size: 0.85rem; }
-            .theme-toggle { width: 30px; height: 30px; font-size: 0.9rem; }
-            .article-header { padding: 2rem 1rem 1rem; }
-            .article-header h1 { font-size: 1.4rem; line-height: 1.35; }
-            .article-meta { font-size: 0.8rem; gap: 0.5rem; }
-            .prose { font-size: 0.95rem; line-height: 1.75; }
-            .prose h2 { font-size: 1.25rem; }
-            .prose h3 { font-size: 1.1rem; }
-            .article-nav { flex-direction: column; }
-            .article-nav a { padding: 0.8rem 1rem; }
-            .article-nav .nav-title { font-size: 0.88rem; }
-            .back-to-top { bottom: 1rem; right: 1rem; width: 36px; height: 36px; }
-            .main-layout { flex-direction: column; padding: 0 0.75rem 0.8rem; gap: 1rem; }
-            .sidebar, .danmaku-col { flex: auto; }
-            .sidebar-sticky, .danmaku-sticky { position: static; }
-            .sidebar-widget { padding: 0.8rem 1rem; }
-            .danmaku-col .danmaku-widget { max-height: 200px; }
-            .comment-section { padding: 0.8rem 0 0; }
-            .comment-form input, .comment-form textarea { font-size: 0.9rem; padding: 0.5rem 0.8rem; }
-            .comment-form button { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
-            .footer { padding: 1.2rem 1rem; font-size: 0.78rem; }
-            .footer-stats { font-size: 0.78rem; gap: 0.4rem; }
-        }
-
-        /* ── 双栏/三栏布局 ── */
-        .main-layout {
-            max-width: var(--max-width); margin: 0 auto;
-            padding: 0 1.5rem 1rem; display: flex; gap: 1.5rem;
-            flex: 1; width: 100%; position: relative; z-index: 1;
-        }
-        .content-main { flex: 1; min-width: 0; }
-
-        /* ── 侧栏 ── */
-        .sidebar { flex: 0 0 var(--sidebar-width); display: flex; flex-direction: column; gap: 1rem; }
-        .sidebar-sticky { position: sticky; top: calc(56px + 1rem); display: flex; flex-direction: column; gap: 1rem; }
-        .sidebar-widget {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 1rem 1.25rem;
-            box-shadow: var(--shadow); transition: background 0.4s, border 0.4s;
-        }
-        .sidebar-widget .widget-title {
-            font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);
-            text-transform: uppercase; letter-spacing: 0.06em;
-            margin-bottom: 0.6rem; padding-bottom: 0.4rem;
-            border-bottom: 1.5px solid var(--border); transition: border 0.4s;
-        }
-        .widget-stats { display: flex; flex-direction: column; gap: 0.4rem; }
-        .widget-stats .stat-row {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.85rem; color: var(--text-secondary);
-        }
-        .widget-stats .stat-row strong { color: var(--accent); font-size: 1rem; }
-        .widget-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-        .widget-tags .tag-pill {
-            display: inline-block; background: var(--tag-bg); color: var(--accent);
-            font-size: 0.78rem; padding: 0.3rem 0.7rem; border-radius: 100px;
-            text-decoration: none; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-        }
-        .widget-tags .tag-pill:hover {
-            background: var(--accent); color: #fff;
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: var(--shadow-hover);
-        }
-
-        /* ── 弹幕栏 ── */
-        .danmaku-col {
-            flex: 0 0 var(--danmaku-width);
-            display: flex; flex-direction: column; gap: 1rem;
-        }
-        .danmaku-col .danmaku-sticky {
-            position: sticky; top: calc(56px + 1rem);
-            display: flex; flex-direction: column; gap: 1rem;
-        }
-        .danmaku-col .danmaku-widget {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 1rem 1rem;
-            box-shadow: var(--shadow); transition: background 0.4s, border 0.4s;
-            max-height: 360px;
-            display: flex; flex-direction: column; overflow: hidden;
-        }
-        .danmaku-col .widget-title {
-            font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);
-            text-transform: uppercase; letter-spacing: 0.06em;
-            margin-bottom: 0.5rem; padding-bottom: 0.35rem;
-            border-bottom: 1.5px solid var(--border); text-align: center;
-            transition: border 0.4s;
-        }
-        .danmaku-col .danmaku-track {
-            flex: 1; overflow: hidden; position: relative;
-            mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-        }
-        .danmaku-col .danmaku-scroll { animation: danmakuFlow 22s linear infinite; }
-        .danmaku-col .danmaku-scroll:hover { animation-play-state: paused; }
-        .danmaku-col .danmaku-item {
-            padding: 0.4rem 0.5rem; margin-bottom: 0.35rem;
-            background: var(--tag-bg); border-radius: 5px;
-            font-size: 0.72rem; line-height: 1.45; color: var(--text-secondary);
-            transition: background 0.3s;
-        }
-        .danmaku-col .danmaku-item .dm-author { font-weight: 600; color: var(--accent); font-size: 0.68rem; margin-bottom: 0.08rem; }
-        .danmaku-col .danmaku-item .dm-body { word-break: break-all; }
-        @keyframes danmakuFlow {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-50%); }
-        }
-
-        /* ═══════════ 页面转场 ═══════════ */
-        body.page-exiting .navbar         { animation: exitUp   0.32s cubic-bezier(0.55,0,1,0.45) forwards; }
-        body.page-exiting .article-header { animation: exitUp   0.30s 0.03s cubic-bezier(0.55,0,1,0.45) forwards; }
-        body.page-exiting .sidebar        { animation: exitLeft  0.28s 0.06s cubic-bezier(0.55,0,1,0.45) forwards; }
-        body.page-exiting .content-main   { animation: exitDown  0.30s 0.08s cubic-bezier(0.55,0,1,0.45) forwards; }
-        body.page-exiting .danmaku-col    { animation: exitRight 0.28s 0.06s cubic-bezier(0.55,0,1,0.45) forwards; }
-        body.page-exiting .footer         { animation: exitDown 0.28s 0.10s cubic-bezier(0.55,0,1,0.45) forwards; }
-        body.page-exiting .back-to-top    { animation: exitDown 0.20s cubic-bezier(0.55,0,1,0.45) forwards; }
-        body.page-exiting::after { content:''; position:fixed; inset:0; background:var(--bg); z-index:9999; animation: fadeIn 0.25s 0.2s both; }
-
-        @keyframes exitUp    { to { opacity:0; transform:translateY(-130%); } }
-        @keyframes exitDown  { to { opacity:0; transform:translateY(130%); } }
-        @keyframes exitLeft  { to { opacity:0; transform:translateX(-120%); } }
-        @keyframes exitRight { to { opacity:0; transform:translateX(120%); } }
-        @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-
-        body.page-entering .navbar         { animation: enterDown  0.55s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .article-header { animation: enterDown  0.50s 0.06s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .sidebar        { animation: enterLeft  0.50s 0.12s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .content-main   { animation: enterUp    0.52s 0.16s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .danmaku-col    { animation: enterRight 0.50s 0.12s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .sidebar-widget { animation: enterPop   0.40s 0.18s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .danmaku-widget { animation: enterPop   0.40s 0.18s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .footer         { animation: enterUp    0.45s 0.24s cubic-bezier(0.22,0.61,0.36,1) both; }
-        body.page-entering .back-to-top    { animation: enterPop   0.35s 0.28s cubic-bezier(0.22,0.61,0.36,1) both; }
-
-        @keyframes enterDown {
-            0%   { opacity:0; transform:translateY(-100%); }
-            55%  { opacity:1; transform:translateY(12px); }
-            100% { opacity:1; transform:translateY(0); }
-        }
-        @keyframes enterUp {
-            0%   { opacity:0; transform:translateY(80px); }
-            55%  { opacity:1; transform:translateY(-8px); }
-            100% { opacity:1; transform:translateY(0); }
-        }
-        @keyframes enterLeft {
-            0%   { opacity:0; transform:translateX(-80px); }
-            55%  { opacity:1; transform:translateX(8px); }
-            100% { opacity:1; transform:translateX(0); }
-        }
-        @keyframes enterRight {
-            0%   { opacity:0; transform:translateX(80px); }
-            55%  { opacity:1; transform:translateX(-8px); }
-            100% { opacity:1; transform:translateX(0); }
-        }
-        @keyframes enterPop {
-            0%   { opacity:0; transform:scale(0.4); }
-            55%  { opacity:1; transform:scale(1.12); }
-            100% { opacity:1; transform:scale(1); }
-        }
-    </style>
-<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC 98th 题单 · 详细题解 · YHSome的神秘空间</title>
+<meta name="description" content="ABC 98th 题单 · 详细题解 涵盖 AtCoder Beginner Contest 六道经典题目 + 一道附加题，从入门到进阶，逐题精讲。 目录 A题 · 五百元硬币 (ABC 150 A) B题 · 自助取餐 (ABC 140 B) C题 · 计票 (ABC 155 C) D题 · 数字…">
+<meta name="x-viewer-page-id" content="61">
+<meta name="theme-color" content="#f8fafc">
+<link rel="icon" href="../images/favicon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="../images/favicon.jpg">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<style>/* Local, dependency-free equivalents of the requested Tailwind utilities. */
+:root{color-scheme:light;--blue:#2563eb;--blue-dark:#1d4ed8;--blue-soft:#eff6ff;--ink:#111827;--text:#4b5563;--muted:#6b7280;--line:#e5e7eb;--shadow:0 1px 2px rgb(0 0 0 / .05);--raised:0 4px 8px -2px rgb(15 23 42 / .09);--medium:0 8px 16px -5px rgb(15 23 42 / .12)}
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.7}h1,h2,h3,h4,strong{color:var(--ink)}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(30px,3.3vw,44px);line-height:1.3;letter-spacing:-.035em;font-weight:700}h2{font-size:21px;line-height:1.5;letter-spacing:-.02em}h3{font-size:17px;line-height:1.55}a{color:inherit;text-decoration:none;font-weight:500;border-radius:8px;transition:color 150ms ease-out}a:hover{color:var(--blue)}button,input,select,textarea{font:inherit;border-radius:8px}button,select,summary{cursor:pointer}button{font-weight:600}svg{display:block;flex-shrink:0}button:disabled{opacity:.55;cursor:wait}button:disabled:hover{transform:none}img{max-width:100%;height:auto;border-radius:8px}::placeholder{color:#9ca3af}
+/* Two-pixel blue ring with a two-pixel white offset on every focusable element,
+   including links and controls supplied by rendered Markdown. */
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable],audio,video,iframe):focus{outline:2px solid #3b82f6;outline-offset:2px;box-shadow:0 0 0 2px #fff;border-radius:8px}
+.shell{width:min(1200px,calc(100% - 64px));margin-inline:auto}.site-header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;line-height:1.4;color:var(--ink)}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:.13em;margin-top:5px}.brand .icon-box{background:var(--blue);color:white;width:40px;height:40px}.site-nav{display:flex;align-items:center;gap:6px}.nav-link{padding:10px 13px;font-size:13px;font-weight:500;white-space:nowrap}.nav-link:hover,.nav-link.selected{background:var(--blue-soft);color:var(--blue-dark)}.menu-toggle{display:none!important}.main-section{padding-block:64px 96px;min-height:65vh}.skip-link{position:absolute;top:-100px;left:24px;z-index:5;background:white}.skip-link:focus{top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:24px;transition:transform 200ms ease-out,box-shadow 200ms ease-out}.card:hover{transform:translateY(-2px);box-shadow:var(--medium)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:10px 18px;background:#fff;color:#374151;border:1px solid #d1d5db;border-radius:8px;box-shadow:var(--shadow);font-weight:600;font-size:13px;transition:all 150ms ease-out}.btn:hover{transform:translateY(-2px);box-shadow:var(--raised);background:#f9fafb;color:var(--ink)}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}button:active,.btn:active{transform:translateY(0) scale(.98);box-shadow:var(--shadow)}button:not(.btn){box-shadow:var(--shadow);transition:all 150ms ease-out}button:not(.btn):hover{transform:translateY(-2px);box-shadow:var(--raised)}button:not(.btn):active{transform:translateY(0) scale(.98);box-shadow:var(--shadow)}
+.icon-box{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--blue-soft);color:var(--blue);border-radius:8px;transition:all 200ms ease-out}.icon-box svg{transition:color 200ms ease-out}.icon-box:hover{background:#3b82f6;transform:scale(1.1)}.icon-box:hover svg{color:#fff}.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:24px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue-dark);text-transform:uppercase}.eyebrow::before{content:"";width:6px;height:6px;background:var(--blue);border-radius:8px}.muted,.meta{color:var(--muted)}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:8px;background:#f9fafb;border:1px solid var(--line);padding:4px 10px;color:var(--text);font-size:11px;border-radius:8px;font-weight:500}.chip:hover{background:var(--blue-soft);color:var(--blue-dark)}.count{font-variant-numeric:tabular-nums;color:var(--muted)}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.section-heading p{font-size:12px;color:var(--muted);margin-top:4px}.text-link,.read-link{color:var(--blue-dark);font-size:12px;font-weight:600;white-space:nowrap}.read-link span{margin-left:6px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.page-heading{margin-bottom:32px}.page-heading h1{margin-top:12px}.page-heading p{margin-top:16px;font-size:15px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);padding:40px;gap:48px;align-items:center;position:relative;overflow:hidden}.hero h1{margin-top:20px;max-width:620px}.hero-copy>p{margin-top:18px;max-width:500px;font-size:15px;line-height:1.9}.hero .actions{margin-top:28px}.hero-note{border-left:1px solid var(--line);padding-left:36px}.hero-note-label{font-size:11px;letter-spacing:.15em;color:var(--muted);font-weight:600}.hero-note h2{font-size:22px;margin:14px 0 12px;line-height:1.5}.hero-note p{font-size:13px;line-height:1.9}.hero-note .mini-line{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-top:24px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:8px;background:#16a34a}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:24px 0 48px}.stat-card{display:flex;gap:16px;align-items:center}.stat-number{font-size:26px;color:var(--ink);font-weight:650;line-height:1.25;letter-spacing:-.03em}.stat-label{font-size:12px;color:var(--muted);margin-top:5px}.content-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px}.post-list{display:grid;gap:24px}.post-card h3{margin:12px 0}.post-card h3 a{font-weight:650}.excerpt{font-size:13px;line-height:1.9;margin-bottom:20px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.8em}.sidebar{display:flex;flex-direction:column;gap:24px;min-width:0}.sidebar h2{font-size:15px;margin-bottom:16px}.sidebar p{font-size:13px;line-height:1.9}.sidebar .text-link{display:inline-block;margin-top:20px}.side-list{list-style:none;padding:0;margin:0;display:grid;gap:16px}.side-list li{display:flex;justify-content:space-between;gap:16px;font-size:13px}.side-list a{overflow-wrap:anywhere}.sidebar-note{background:var(--blue-soft);border-color:#dbeafe}.sidebar-note h2{color:var(--blue-dark)}.sidebar-note p{color:#475569}.bottom-action{margin-top:24px;display:flex;justify-content:center}.project-card{display:flex;flex-direction:column;gap:16px;min-width:0}.project-card h3{overflow-wrap:anywhere}.project-card>p{font-size:13px;line-height:1.9;flex:1}.project-card .meta{margin-top:auto}.block-section{margin-top:48px}.toolbar{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:24px}.field{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:500}.field.grow{flex:1;min-width:180px}input,select,textarea{background:#f9fafb;border:1px solid #d1d5db;padding:11px 13px;min-height:44px;color:var(--ink);width:100%;transition:border-color 150ms ease-out}select{min-width:140px}textarea{resize:vertical;min-height:130px}.results-line{font-size:12px;color:var(--muted);margin:0 0 16px}.empty{padding:48px 24px;text-align:center;color:var(--muted)}[hidden]{display:none!important}.tag-section summary{font-weight:600;color:var(--ink);padding:4px}.tag-section .tag-posts{display:grid;gap:16px;margin-top:24px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{background:#f9fafb;color:var(--muted);font-weight:500}td,th{padding:16px 20px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fafb}.event-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}.event-card h3{font-size:15px;overflow-wrap:anywhere}.event-card p{margin:8px 0;font-size:13px;overflow-wrap:anywhere}.event-card .meta{margin-top:8px}.document-card summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}.document-card summary::after{content:"＋";color:var(--blue);font-size:20px}.document-card[open] summary::after{content:"−"}.document-card h2{font-size:18px}.document-card .prose{margin-top:24px;border-top:1px solid var(--line);padding-top:24px}
+.breadcrumb{font-size:12px;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}.article-head{padding:32px;margin-bottom:24px}.article-head h1{margin:16px 0 20px;font-size:clamp(26px,3vw,38px);overflow-wrap:anywhere}.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start}.article-main{min-width:0}.toc-card{position:sticky;top:24px}.toc-card h2{font-size:15px;margin-bottom:16px}.toc-list{display:grid;gap:10px;font-size:12px;max-height:65vh;overflow:auto;padding:4px}.toc-list .sub{padding-left:12px}.prose{font-size:16px;line-height:1.9;overflow-wrap:anywhere;color:#374151}.prose>:first-child{margin-top:0}.prose>:last-child{margin-bottom:0}.prose h1,.prose h2,.prose h3,.prose h4{margin:1.7em 0 .7em;line-height:1.5;scroll-margin-top:24px;letter-spacing:-.02em}.prose h1{font-size:28px}.prose h2{font-size:24px}.prose h3{font-size:20px}.prose p,.prose ul,.prose ol,.prose pre,.prose blockquote,.prose table{margin:1.2em 0}.prose li{margin:.4em 0}.prose a{color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px}.prose blockquote{padding:16px 24px;border-left:3px solid #93c5fd;border-radius:8px;background:#eff6ff;margin-inline:0;color:var(--text)}.prose blockquote p{margin:0}.prose code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.87em;background:#f3f4f6;padding:3px 6px;border-radius:8px}.prose pre{padding:24px;background:#f9fafb;border:1px solid var(--line);border-radius:8px;overflow:auto;line-height:1.7;position:relative}.prose pre code{background:transparent;padding:0;color:#1f2937}.prose pre:has(.copy-code){padding-top:64px}.copy-code{position:absolute;right:12px;top:12px}.prose table{display:block;max-width:100%;overflow-x:auto;border-radius:8px}.prose th,.prose td{border:1px solid var(--line);padding:12px 16px}.prose iframe,.prose video{max-width:100%;border-radius:8px}.prose hr{border:0;border-top:1px solid var(--line);margin:32px 0}.prose .toc{display:none}.post-navigation{margin-top:24px}.post-navigation a{display:block}.post-navigation small{color:var(--muted)}.post-navigation strong{display:block;margin-top:8px}.comments{margin-top:24px}.comments h2{margin-bottom:24px}.comment-form{display:grid;gap:24px;margin-top:24px}.comment-list{display:grid;gap:16px}.comment-item{border:1px solid var(--line);border-radius:8px;padding:16px;background:#f9fafb}.comment-item p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}.feedback{font-size:13px;color:var(--muted)}.feedback.error{color:#dc2626}.feedback.success{color:#15803d}.error-page{text-align:center;padding:64px 24px}.error-number{font-size:96px;line-height:1.1;color:var(--blue);font-weight:700;letter-spacing:-.06em}.error-page h1{margin:24px 0 16px}.error-page .actions{justify-content:center;margin-top:24px}.site-footer{background:#fff;border-top:1px solid var(--line);padding-block:32px}.footer-inner{display:flex;justify-content:space-between;gap:24px;align-items:center}.footer-inner strong{font-size:13px}.footer-inner p{font-size:12px;margin:6px 0}.footer-inner small{font-size:11px;color:var(--muted)}.footer-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;font-size:11px;color:var(--muted)}
+.card{min-width:0}
+.document-card summary>div{min-width:0;overflow-wrap:anywhere}
+.sidebar-note{background:#fff;border-color:var(--line)}
+/* Keep focus indicators immediate instead of transitioning outline width/offset. */
+.btn,button:not(.btn){transition-property:transform,box-shadow,background-color,border-color,color;transition-duration:150ms;transition-timing-function:ease-out}
+@media(min-width:1400px){.main-section{padding-top:96px}}
+@media(max-width:1050px){.header-inner{flex-wrap:wrap;padding-block:20px}.site-nav{flex:1;justify-content:flex-end}.nav-link{padding:9px;font-size:12px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-layout{grid-template-columns:minmax(0,1fr) 250px}.hero{gap:24px;padding:32px}.hero-note{padding-left:24px}.article-layout{grid-template-columns:minmax(0,1fr) 210px}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{width:calc(100% - 32px)}.header-inner{min-height:80px;gap:16px}.brand{font-size:14px}.menu-toggle{display:inline-flex!important}.site-nav{flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;gap:8px}.js .site-nav:not(.is-open){display:none}.main-section{padding-block:64px}.hero{grid-template-columns:1fr;padding:24px}.hero-note{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}.hero-note h2{font-size:19px}.stats-grid{gap:16px;margin-bottom:32px}.stat-card{gap:12px}.stat-card .icon-box{width:36px;height:36px}.stat-number{font-size:23px}.content-layout,.article-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{grid-column:1/-1}.grid-2,.grid-3{grid-template-columns:1fr}.toc-card{position:static;grid-row:1}.toc-list{max-height:200px}.article-head{padding:24px}.prose{font-size:15px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{justify-content:flex-start}.toolbar{align-items:stretch}.toolbar .field{flex:1}.section-heading{align-items:flex-start}.row.between{gap:16px}}
+@media(max-width:420px){.sidebar{grid-template-columns:1fr}.stat-card{padding:24px 16px;align-items:flex-start;flex-direction:column}.brand small{letter-spacing:.08em}.hero .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card:hover,.btn:hover,.icon-box:hover,button:hover{transform:none}}
+@media print{.site-header,.site-footer,.toc-card,.comments,.post-navigation,.copy-code{display:none!important}.shell{width:100%}.main-section{padding:0}.article-layout{display:block}.card{box-shadow:none!important;transform:none!important}.prose pre{white-space:pre-wrap}.article-head{break-after:avoid}}
+/* Maintain the specified p-6 inset on every card at every breakpoint. */
+.card{padding:24px}
+@media(max-width:420px){.stat-number{font-size:18px}}
+.brand-image{object-fit:cover;flex-shrink:0;border:1px solid var(--line);box-shadow:var(--shadow)}
+.site-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;background:#f9fafb;transition:transform 200ms ease-out}
+.site-icon:hover{transform:scale(1.1)}.site-icon img{width:36px;height:36px;object-fit:contain}.site-icon-fallback{font-size:20px;font-weight:600;color:var(--blue-dark)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:4px;max-width:100%}.excerpt .katex{font-size:1em}.prose .katex{font-size:1.05em}.prose .katex-display>.katex{white-space:nowrap}
+.dialog-open{overflow:hidden}.game-dialog{width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:12px;color:var(--text);background:#fff;box-shadow:0 16px 48px rgb(15 23 42 / .18);overflow:auto}
+.game-dialog::backdrop{background:rgb(15 23 42 / .42)}.game-dialog-body{padding:32px;text-align:center}.game-emoji{display:block;font-size:44px;line-height:1.4;margin-bottom:16px}.game-dialog .eyebrow{font-size:10px}.game-dialog h2{font-size:22px;margin-top:16px;line-height:1.6}.game-dialog p{margin-top:16px;line-height:1.9;color:var(--muted)}.game-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.game-never{grid-column:1/-1;color:var(--muted);background:#f9fafb}.game-dialog .btn{white-space:nowrap}
+@media(max-width:420px){.game-dialog-body{padding:24px}.game-dialog h2{font-size:20px}.game-dialog-actions{grid-template-columns:1fr}.game-dialog .btn{width:100%}}</style>
 </head>
-<body>
-    <!-- 阅读进度条 -->
-    <div class="reading-progress" id="readingProgress"></div>
-
-    <canvas id="particles"></canvas>
-
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="../index.html" class="brand">YHSome的神秘空间</a>
-            <ul class="nav-links">
-                <li><a href="../index.html">首页</a></li>
-                <li><a href="../directory.html">目录</a></li>
-                <li><a href="../tags.html">标签</a></li>
-                <li><a href="../resources.html">资源</a></li>
-                <li><a href="../friendlinks.html">友链</a></li>
-                <li><button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式" aria-label="切换颜色模式">🌙</button></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="article-header">
-        <h1>ABC 98th 题单 · 详细题解</h1>
-        <div class="article-meta">
-            <span>📅 2026年08月13日</span>
-            <span class="meta-divider"></span><span>✍️ YHSome</span>
-        </div>
-        
-        <div class="article-tags">
-            
-            <a href="../directory.html?tag=gzhu%E4%BB%A3%E7%A0%81%E8%AE%AD%E7%BB%83" class="tag">gzhu代码训练</a>
-            
-        </div>
-        
-    </header>
-
-    <div class="main-layout">
-        <!-- 左栏：侧边栏 -->
-        <aside class="sidebar">
-            <div class="sidebar-sticky">
-                <div class="sidebar-widget">
-                    <div class="widget-title">📊 站点统计</div>
-                    <div class="widget-stats">
-                        <div class="stat-row"><span>文章总数</span><strong>65 篇</strong></div>
-                        <div class="stat-row"><span>标签</span><strong>7 个</strong></div>
-                        <div class="stat-row"><span>总字数</span><strong>119,592</strong></div>
-                    </div>
-                </div>
-                
-                <div class="sidebar-widget">
-                    <div class="widget-title">🏷️ 精选标签</div>
-                    <div class="widget-tags">
-                        
-                        <a href="../directory.html?tag=%E6%97%B6%E8%AF%84%E5%92%8C%E9%9A%8F%E7%AC%94" class="tag-pill">
-                            时评和随笔
-                        </a>
-                        
-                        <a href="../directory.html?tag=%E8%AE%B2%E7%A8%BF%E5%92%8C%E5%BE%81%E6%96%87" class="tag-pill">
-                            讲稿和征文
-                        </a>
-                        
-                        <a href="../directory.html?tag=%E9%A1%B9%E7%9B%AE" class="tag-pill">
-                            项目
-                        </a>
-                        
-                        <a href="../directory.html?tag=%E8%BD%AF%E4%BB%B6" class="tag-pill">
-                            软件
-                        </a>
-                        
-                        <a href="../directory.html?tag=gzhu%E4%BB%A3%E7%A0%81%E8%AE%AD%E7%BB%83" class="tag-pill">
-                            gzhu代码训练
-                        </a>
-                        
-                        <a href="../directory.html?tag=%E6%B5%8B%E8%AF%95" class="tag-pill">
-                            测试
-                        </a>
-                        
-                        <a href="../directory.html?tag=%E9%92%A2%E7%90%B4%E8%B0%B1" class="tag-pill">
-                            钢琴谱
-                        </a>
-                        
-                    </div>
-                </div>
-                
-            </div>
-        </aside>
-
-        <!-- 中栏：文章内容 -->
-        <main class="content-main">
-            <article class="article-content">
-                <div class="prose"><h1 id="abc-98th">ABC 98th 题单 · 详细题解<a class="toc-link" href="#abc-98th" title="Permanent link"> ¶</a></h1>
+<body class="bg-slate-50">
+<a class="skip-link btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="#main">跳转到正文</a>
+<header class="site-header"><div class="shell header-inner">
+  <a class="brand focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../index.html"><img class="brand-image" src="../images/favicon.jpg" width="40" height="40" alt=""><span>YHSome的神秘空间<small>思考 · 记录 · 分享</small></span></a>
+  <button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 menu-toggle" type="button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="展开导航">☰</button>
+  
+  <nav id="site-nav" class="site-nav" aria-label="主导航"><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../index.html">首页</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 selected" aria-current="page" href="../directory.html">文章目录</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../tags.html">标签</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../resources.html">资源项目</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../updates-page.html">更新动态</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../friendlinks.html">友链</a></nav>
+</div></header>
+<main class="shell main-section" id="main" tabindex="-1">
+<nav class="breadcrumb" aria-label="面包屑导航"><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../index.html">首页</a><span aria-hidden="true">/</span><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../directory.html">文章目录</a><span aria-hidden="true">/</span><span>正文</span></nav>
+<header class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out article-head"><div class="chips"><a class="chip focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../directory.html?tag=gzhu%E4%BB%A3%E7%A0%81%E8%AE%AD%E7%BB%83">gzhu代码训练</a></div><h1>ABC 98th 题单 · 详细题解</h1><div class="row between"><div class="meta"><time datetime="2026-08-13">2026年08月13日</time><span>·</span><span>YHSome</span><span>·</span><span id="read-time">阅读记录</span></div><button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" type="button" id="share-link">复制文章链接 ↗</button></div><p class="feedback" id="share-status" role="status"></p></header>
+<div class="article-layout"><div class="article-main"><article class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out prose" id="article-body"><h1 id="abc-98th">ABC 98th 题单 · 详细题解<a class="toc-link" href="#abc-98th" title="Permanent link"> ¶</a></h1>
 <blockquote>
 <p>涵盖 AtCoder Beginner Contest 六道经典题目 + 一道附加题，从入门到进阶，逐题精讲。</p>
 </blockquote>
@@ -517,14 +96,14 @@
 </tbody>
 </table>
 <h3 id="_2">题目大意<a class="toc-link" href="#_2" title="Permanent link"> ¶</a></h3>
-<p>高桥有 $K$ 枚 $500$ 日元硬币。判断总金额是否达到 $X$ 日元以上。若 $K \times 500 \ge X$ 输出 <code>Yes</code>，否则输出 <code>No</code>。</p>
+<p>高桥有 <span class="math-source">$K$</span> 枚 <span class="math-source">$500$</span> 日元硬币。判断总金额是否达到 <span class="math-source">$X$</span> 日元以上。若 <span class="math-source">$K \times 500 \ge X$</span> 输出 <code>Yes</code>，否则输出 <code>No</code>。</p>
 <h3 id="_3">约束<a class="toc-link" href="#_3" title="Permanent link"> ¶</a></h3>
 <ul>
-<li>$1 \le K \le 100$</li>
-<li>$1 \le X \le 10^5$</li>
+<li><span class="math-source">$1 \le K \le 100$</span></li>
+<li><span class="math-source">$1 \le X \le 10^5$</span></li>
 </ul>
 <h3 id="_4">思路<a class="toc-link" href="#_4" title="Permanent link"> ¶</a></h3>
-<p>这是整场比赛的签到题。直接计算 $K \times 500$ 并与 $X$ 比较即可。时间复杂度 $O(1)$。</p>
+<p>这是整场比赛的签到题。直接计算 <span class="math-source">$K \times 500$</span> 并与 <span class="math-source">$X$</span> 比较即可。时间复杂度 <span class="math-source">$O(1)$</span>。</p>
 <h3 id="_5">示例代码<a class="toc-link" href="#_5" title="Permanent link"> ¶</a></h3>
 <h4 id="java">Java<a class="toc-link" href="#java" title="Permanent link"> ¶</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -581,27 +160,27 @@
 </tbody>
 </table>
 <h3 id="_6">题目大意<a class="toc-link" href="#_6" title="Permanent link"> ¶</a></h3>
-<p>高桥依次吃了 $N$ 种菜，第 $i$ 道吃的是菜品 $A_i$。</p>
+<p>高桥依次吃了 <span class="math-source">$N$</span> 种菜，第 <span class="math-source">$i$</span> 道吃的是菜品 <span class="math-source">$A_i$</span>。</p>
 <ul>
-<li>吃菜品 $i$ 可获得基础满足度 $B_i$</li>
-<li><strong>额外奖励</strong>：若吃完菜品 $i$ 后紧接着吃菜品 $i+1$，额外获得 $C_i$</li>
+<li>吃菜品 <span class="math-source">$i$</span> 可获得基础满足度 <span class="math-source">$B_i$</span></li>
+<li><strong>额外奖励</strong>：若吃完菜品 <span class="math-source">$i$</span> 后紧接着吃菜品 <span class="math-source">$i+1$</span>，额外获得 <span class="math-source">$C_i$</span></li>
 </ul>
 <p>求总满足度。</p>
 <h3 id="_7">约束<a class="toc-link" href="#_7" title="Permanent link"> ¶</a></h3>
 <ul>
-<li>$2 \le N \le 20$</li>
-<li>$A$ 是 $1 \sim N$ 的排列</li>
-<li>$1 \le B_i, C_i \le 50$</li>
+<li><span class="math-source">$2 \le N \le 20$</span></li>
+<li><span class="math-source">$A$</span> 是 <span class="math-source">$1 \sim N$</span> 的排列</li>
+<li><span class="math-source">$1 \le B_i, C_i \le 50$</span></li>
 </ul>
 <h3 id="_8">思路<a class="toc-link" href="#_8" title="Permanent link"> ¶</a></h3>
-<p>按顺序遍历 $A$：</p>
+<p>按顺序遍历 <span class="math-source">$A$</span>：</p>
 <ol>
-<li>累加每道菜的基础满足度 $B_{A_i}$</li>
-<li>检查相邻两道菜：若 $A_i + 1 = A_{i+1}$，则额外加上 $C_{A_i}$</li>
+<li>累加每道菜的基础满足度 <span class="math-source">$B_{A_i}$</span></li>
+<li>检查相邻两道菜：若 <span class="math-source">$A_i + 1 = A_{i+1}$</span>，则额外加上 <span class="math-source">$C_{A_i}$</span></li>
 </ol>
-<p>时间复杂度 $O(N)$。</p>
+<p>时间复杂度 <span class="math-source">$O(N)$</span>。</p>
 <blockquote>
-<p><strong>注意</strong>：$A_i$ 是 1-indexed，代码中需减 1 转为 0-indexed。</p>
+<p><strong>注意</strong>：<span class="math-source">$A_i$</span> 是 1-indexed，代码中需减 1 转为 0-indexed。</p>
 </blockquote>
 <h3 id="_9">示例代码<a class="toc-link" href="#_9" title="Permanent link"> ¶</a></h3>
 <h4 id="java_1">Java<a class="toc-link" href="#java_1" title="Permanent link"> ¶</a></h4>
@@ -695,20 +274,20 @@
 </tbody>
 </table>
 <h3 id="_10">题目大意<a class="toc-link" href="#_10" title="Permanent link"> ¶</a></h3>
-<p>有 $N$ 张选票，第 $i$ 张写有字符串 $S_i$。找出出现次数最多的所有字符串，按<strong>字典序升序</strong>每行输出一个。</p>
+<p>有 <span class="math-source">$N$</span> 张选票，第 <span class="math-source">$i$</span> 张写有字符串 <span class="math-source">$S_i$</span>。找出出现次数最多的所有字符串，按<strong>字典序升序</strong>每行输出一个。</p>
 <h3 id="_11">约束<a class="toc-link" href="#_11" title="Permanent link"> ¶</a></h3>
 <ul>
-<li>$1 \le N \le 2 \times 10^5$</li>
-<li>$S_i$ 由小写英文字母组成，长度 $1 \sim 10$</li>
+<li><span class="math-source">$1 \le N \le 2 \times 10^5$</span></li>
+<li><span class="math-source">$S_i$</span> 由小写英文字母组成，长度 <span class="math-source">$1 \sim 10$</span></li>
 </ul>
 <h3 id="_12">思路<a class="toc-link" href="#_12" title="Permanent link"> ¶</a></h3>
 <ol>
-<li>用 <code>HashMap</code>（C++ 用 <code>map</code> 或 <code>unordered_map</code>）统计每个字符串的出现次数——$O(N)$</li>
+<li>用 <code>HashMap</code>（C++ 用 <code>map</code> 或 <code>unordered_map</code>）统计每个字符串的出现次数——<span class="math-source">$O(N)$</span></li>
 <li>遍历找出最大出现次数 <code>maxCnt</code></li>
 <li>收集所有次数等于 <code>maxCnt</code> 的字符串，<strong>排序</strong>后输出</li>
 </ol>
 <blockquote>
-<p>时间复杂度 $O(N \log N)$（排序），但最多只有 $N$ 个不同字符串，实际很快。</p>
+<p>时间复杂度 <span class="math-source">$O(N \log N)$</span>（排序），但最多只有 <span class="math-source">$N$</span> 个不同字符串，实际很快。</p>
 </blockquote>
 <h4 id="_13">为什么不能只维护最大值？<a class="toc-link" href="#_13" title="Permanent link"> ¶</a></h4>
 <p>因为可能有多个字符串并列第一，必须全部输出。先统计完再筛选是最稳妥的做法。</p>
@@ -810,41 +389,41 @@
 </tbody>
 </table>
 <h3 id="_15">题目大意<a class="toc-link" href="#_15" title="Permanent link"> ¶</a></h3>
-<p>给定字符串 $S$，每个字符为 <code>0</code>~<code>9</code> 或 <code>?</code>。将每个 <code>?</code> 替换为任意数字后得到一个整数（允许前导零）。</p>
-<p>求有多少种替换方式使得到的整数 $\bmod 13 = 5$。答案对 $10^9+7$ 取模。</p>
+<p>给定字符串 <span class="math-source">$S$</span>，每个字符为 <code>0</code>~<code>9</code> 或 <code>?</code>。将每个 <code>?</code> 替换为任意数字后得到一个整数（允许前导零）。</p>
+<p>求有多少种替换方式使得到的整数 <span class="math-source">$\bmod 13 = 5$</span>。答案对 <span class="math-source">$10^9+7$</span> 取模。</p>
 <h3 id="_16">约束<a class="toc-link" href="#_16" title="Permanent link"> ¶</a></h3>
 <ul>
-<li>$|S| \le 10^5$</li>
+<li><span class="math-source">$|S| \le 10^5$</span></li>
 </ul>
 <h3 id="_17">思路<a class="toc-link" href="#_17" title="Permanent link"> ¶</a></h3>
 <p>这是经典的<strong>数位 DP</strong> / <strong>模运算 DP</strong>。</p>
 <h4 id="_18">状态定义<a class="toc-link" href="#_18" title="Permanent link"> ¶</a></h4>
-<p>设 $dp[i][r]$ 表示：考虑前 $i$ 个字符，组成的数除以 $13$ 余 $r$ 的方案数。</p>
+<p>设 <span class="math-source">$dp[i][r]$</span> 表示：考虑前 <span class="math-source">$i$</span> 个字符，组成的数除以 <span class="math-source">$13$</span> 余 <span class="math-source">$r$</span> 的方案数。</p>
 <h4 id="_19">状态转移<a class="toc-link" href="#_19" title="Permanent link"> ¶</a></h4>
-<p>对于第 $i$ 个字符 $S[i]$：</p>
+<p>对于第 <span class="math-source">$i$</span> 个字符 <span class="math-source">$S[i]$</span>：</p>
 <ul>
 <li>
-<p>若 $S[i]$ 是数字 $d$（<code>0</code>~<code>9</code>）：<br>
-  $$dp[i+1][(r \times 10 + d) \bmod 13] \mathrel{+}= dp[i][r]$$</p>
+<p>若 <span class="math-source">$S[i]$</span> 是数字 <span class="math-source">$d$</span>（<code>0</code>~<code>9</code>）：<br>
+<span class="math-source">$$dp[i+1][(r \times 10 + d) \bmod 13] \mathrel{+}= dp[i][r]$$</span></p>
 </li>
 <li>
-<p>若 $S[i]$ 是 <code>?</code>：<br>
-  对 $d = 0 \sim 9$ 分别做上述转移：<br>
-  $$dp[i+1][(r \times 10 + d) \bmod 13] \mathrel{+}= dp[i][r]$$</p>
+<p>若 <span class="math-source">$S[i]$</span> 是 <code>?</code>：<br>
+  对 <span class="math-source">$d = 0 \sim 9$</span> 分别做上述转移：<br>
+<span class="math-source">$$dp[i+1][(r \times 10 + d) \bmod 13] \mathrel{+}= dp[i][r]$$</span></p>
 </li>
 </ul>
 <h4 id="_20">初始化<a class="toc-link" href="#_20" title="Permanent link"> ¶</a></h4>
-<p>$dp[0][0] = 1$（空串的值为 0，余数为 0）</p>
+<p><span class="math-source">$dp[0][0] = 1$</span>（空串的值为 0，余数为 0）</p>
 <h4 id="_21">答案<a class="toc-link" href="#_21" title="Permanent link"> ¶</a></h4>
-<p>$dp[|S|][5]$，即全部字符处理完后，余数为 5 的方案数。</p>
+<p><span class="math-source">$dp[|S|][5]$</span>，即全部字符处理完后，余数为 5 的方案数。</p>
 <h4 id="_22">复杂度<a class="toc-link" href="#_22" title="Permanent link"> ¶</a></h4>
 <ul>
-<li>状态数：$O(|S| \times 13)$</li>
-<li>转移：$O(1)$（数字）或 $O(10)$（<code>?</code>）</li>
-<li>总复杂度：$O(|S| \times 13 \times 10) \approx 1.3 \times 10^7$，在时限内完全可行。</li>
+<li>状态数：<span class="math-source">$O(|S| \times 13)$</span></li>
+<li>转移：<span class="math-source">$O(1)$</span>（数字）或 <span class="math-source">$O(10)$</span>（<code>?</code>）</li>
+<li>总复杂度：<span class="math-source">$O(|S| \times 13 \times 10) \approx 1.3 \times 10^7$</span>，在时限内完全可行。</li>
 </ul>
 <h4 id="_23">空间优化<a class="toc-link" href="#_23" title="Permanent link"> ¶</a></h4>
-<p>由于 $dp[i+1]$ 只依赖 $dp[i]$，可以用<strong>滚动数组</strong>把空间从 $O(13 \times |S|)$ 降到 $O(13)$。</p>
+<p>由于 <span class="math-source">$dp[i+1]$</span> 只依赖 <span class="math-source">$dp[i]$</span>，可以用<strong>滚动数组</strong>把空间从 <span class="math-source">$O(13 \times |S|)$</span> 降到 <span class="math-source">$O(13)$</span>。</p>
 <h3 id="_24">示例代码<a class="toc-link" href="#_24" title="Permanent link"> ¶</a></h3>
 <h4 id="java_3">Java<a class="toc-link" href="#java_3" title="Permanent link"> ¶</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
@@ -974,36 +553,36 @@
 </tbody>
 </table>
 <h3 id="_25">题目大意<a class="toc-link" href="#_25" title="Permanent link"> ¶</a></h3>
-<p>$N$ 种菜品，第 $i$ 种需要 $A_i$ 分钟吃完，美味度 $B_i$。</p>
+<p><span class="math-source">$N$</span> 种菜品，第 <span class="math-source">$i$</span> 种需要 <span class="math-source">$A_i$</span> 分钟吃完，美味度 <span class="math-source">$B_i$</span>。</p>
 <p>规则：<br>
 - 一次只能点一道菜，点了立刻上<br>
 - 同一种不能重复点<br>
-- <strong>关键</strong>：从第一次点菜开始的 $T-0.5$ 分钟后不能再点新菜，但<strong>已经在吃的可以继续吃完</strong></p>
+- <strong>关键</strong>：从第一次点菜开始的 <span class="math-source">$T-0.5$</span> 分钟后不能再点新菜，但<strong>已经在吃的可以继续吃完</strong></p>
 <p>求最大总美味度。</p>
 <h3 id="_26">约束<a class="toc-link" href="#_26" title="Permanent link"> ¶</a></h3>
 <ul>
-<li>$2 \le N \le 3000$</li>
-<li>$1 \le T \le 3000$</li>
-<li>$1 \le A_i, B_i \le 3000$</li>
+<li><span class="math-source">$2 \le N \le 3000$</span></li>
+<li><span class="math-source">$1 \le T \le 3000$</span></li>
+<li><span class="math-source">$1 \le A_i, B_i \le 3000$</span></li>
 </ul>
 <h3 id="_27">思路<a class="toc-link" href="#_27" title="Permanent link"> ¶</a></h3>
 <h4 id="_28">关键转化<a class="toc-link" href="#_28" title="Permanent link"> ¶</a></h4>
-<p>$T-0.5$ 意味着：点菜的总开始时间之和必须 <strong>严格小于</strong> $T$（因为最后一道菜可以超出时限）。</p>
-<p>换句话说：最后一道菜可以在时刻 $t &lt; T$ 开始时点，然后花任意时间吃完。之前所有菜的总时间必须 $&lt; T$。</p>
+<p><span class="math-source">$T-0.5$</span> 意味着：点菜的总开始时间之和必须 <strong>严格小于</strong> <span class="math-source">$T$</span>（因为最后一道菜可以超出时限）。</p>
+<p>换句话说：最后一道菜可以在时刻 <span class="math-source">$t &lt; T$</span> 开始时点，然后花任意时间吃完。之前所有菜的总时间必须 <span class="math-source">$&lt; T$</span>。</p>
 <h4 id="_29">算法<a class="toc-link" href="#_29" title="Permanent link"> ¶</a></h4>
-<p>这等价于：<strong>枚举最后一道菜是哪个</strong>，然后对剩下的 $N-1$ 道菜做容量为 $T-1$ 的 0/1 背包。</p>
-<p>直接做是 $O(N^2 T)$，不可行。优化思路：</p>
+<p>这等价于：<strong>枚举最后一道菜是哪个</strong>，然后对剩下的 <span class="math-source">$N-1$</span> 道菜做容量为 <span class="math-source">$T-1$</span> 的 0/1 背包。</p>
+<p>直接做是 <span class="math-source">$O(N^2 T)$</span>，不可行。优化思路：</p>
 <ol>
-<li>将菜品按 $A_i$ 排序（可选，为了更直观）</li>
-<li>计算 $dp[t]$ = 前 $i$ 道菜中选若干道，总时间恰好为 $t$ 的最大美味度（$0 \le t &lt; T$）</li>
-<li>对于每道菜 $i$，考虑以它作为&rdquo;最后一道&rdquo;：<br>
-   $$ans = \max(ans,\; dp[t] + B_i) \quad \text{其中 } t &lt; T$$<br>
-   $dp$ 是<strong>不包含菜品 $i$</strong> 时的背包状态。</li>
-<li>然后更新 $dp$，把菜品 $i$ 加入背包。</li>
+<li>将菜品按 <span class="math-source">$A_i$</span> 排序（可选，为了更直观）</li>
+<li>计算 <span class="math-source">$dp[t]$</span> = 前 <span class="math-source">$i$</span> 道菜中选若干道，总时间恰好为 <span class="math-source">$t$</span> 的最大美味度（<span class="math-source">$0 \le t &lt; T$</span>）</li>
+<li>对于每道菜 <span class="math-source">$i$</span>，考虑以它作为&rdquo;最后一道&rdquo;：<br>
+<span class="math-source">$$ans = \max(ans,\; dp[t] + B_i) \quad \text{其中 } t &lt; T$$</span><br>
+<span class="math-source">$dp$</span> 是<strong>不包含菜品 <span class="math-source">$i$</span></strong> 时的背包状态。</li>
+<li>然后更新 <span class="math-source">$dp$</span>，把菜品 <span class="math-source">$i$</span> 加入背包。</li>
 </ol>
-<p>这样只需一次遍历，$O(NT)$ 时间。</p>
+<p>这样只需一次遍历，<span class="math-source">$O(NT)$</span> 时间。</p>
 <blockquote>
-<p><strong>实现细节</strong>：内层循环从 $T-1$ 向 $A_i$ 遍历，保证每道菜只被选一次（0/1 背包标准写法）。</p>
+<p><strong>实现细节</strong>：内层循环从 <span class="math-source">$T-1$</span> 向 <span class="math-source">$A_i$</span> 遍历，保证每道菜只被选一次（0/1 背包标准写法）。</p>
 </blockquote>
 <h3 id="_30">示例代码<a class="toc-link" href="#_30" title="Permanent link"> ¶</a></h3>
 <h4 id="java_4">Java<a class="toc-link" href="#java_4" title="Permanent link"> ¶</a></h4>
@@ -1141,7 +720,7 @@
 </tbody>
 </table>
 <h3 id="_31">题目大意<a class="toc-link" href="#_31" title="Permanent link"> ¶</a></h3>
-<p>平面上有 $N$ 个点，第 $i$ 个点初始坐标 $(x_i, y_i)$，以每秒 1 单位的速度沿坐标轴方向移动：</p>
+<p>平面上有 <span class="math-source">$N$</span> 个点，第 <span class="math-source">$i$</span> 个点初始坐标 <span class="math-source">$(x_i, y_i)$</span>，以每秒 1 单位的速度沿坐标轴方向移动：</p>
 <table>
 <thead>
 <tr>
@@ -1152,61 +731,61 @@
 <tbody>
 <tr>
 <td><code>R</code></td>
-<td>$x$ 正方向</td>
+<td><span class="math-source">$x$</span> 正方向</td>
 </tr>
 <tr>
 <td><code>L</code></td>
-<td>$x$ 负方向</td>
+<td><span class="math-source">$x$</span> 负方向</td>
 </tr>
 <tr>
 <td><code>U</code></td>
-<td>$y$ 正方向</td>
+<td><span class="math-source">$y$</span> 正方向</td>
 </tr>
 <tr>
 <td><code>D</code></td>
-<td>$y$ 负方向</td>
+<td><span class="math-source">$y$</span> 负方向</td>
 </tr>
 </tbody>
 </table>
-<p>可以在任意时刻让所有点停止。求 $(x_{\max} - x_{\min}) \times (y_{\max} - y_{\min})$ 的<strong>最小值</strong>。</p>
+<p>可以在任意时刻让所有点停止。求 <span class="math-source">$(x_{\max} - x_{\min}) \times (y_{\max} - y_{\min})$</span> 的<strong>最小值</strong>。</p>
 <h3 id="_32">约束<a class="toc-link" href="#_32" title="Permanent link"> ¶</a></h3>
 <ul>
-<li>$1 \le N \le 10^5$</li>
-<li>$-10^8 \le x_i, y_i \le 10^8$</li>
+<li><span class="math-source">$1 \le N \le 10^5$</span></li>
+<li><span class="math-source">$-10^8 \le x_i, y_i \le 10^8$</span></li>
 </ul>
 <h3 id="_33">思路<a class="toc-link" href="#_33" title="Permanent link"> ¶</a></h3>
 <h4 id="_34">第一步：写出极值函数<a class="toc-link" href="#_34" title="Permanent link"> ¶</a></h4>
-<p>每个点的坐标随时间线性变化。对 $x$ 坐标：</p>
+<p>每个点的坐标随时间线性变化。对 <span class="math-source">$x$</span> 坐标：</p>
 <ul>
-<li><code>R</code>：$x_i + t$</li>
-<li><code>L</code>：$x_i - t$</li>
-<li><code>U</code> / <code>D</code>：$x_i$（不变）</li>
+<li><code>R</code>：<span class="math-source">$x_i + t$</span></li>
+<li><code>L</code>：<span class="math-source">$x_i - t$</span></li>
+<li><code>U</code> / <code>D</code>：<span class="math-source">$x_i$</span>（不变）</li>
 </ul>
-<p>所以 $x_{\max}(t) = \max($ R类最大初始值 $+ t$，L类最大初始值 $- t$，UD类最大初始值 $)$</p>
-<p>同理 $x_{\min}(t) = \min($ R类最小初始值 $+ t$，L类最小初始值 $- t$，UD类最小初始值 $)$</p>
-<p>对 $y$ 坐标同理。</p>
+<p>所以 <span class="math-source">$x_{\max}(t) = \max($</span> R类最大初始值 <span class="math-source">$+ t$</span>，L类最大初始值 <span class="math-source">$- t$</span>，UD类最大初始值 <span class="math-source">$)$</span></p>
+<p>同理 <span class="math-source">$x_{\min}(t) = \min($</span> R类最小初始值 <span class="math-source">$+ t$</span>，L类最小初始值 <span class="math-source">$- t$</span>，UD类最小初始值 <span class="math-source">$)$</span></p>
+<p>对 <span class="math-source">$y$</span> 坐标同理。</p>
 <p>每个极值函数都是 <strong>若干条直线取 max 或 min</strong>，因此是<strong>分段线性的凸/凹函数</strong>。</p>
 <h4 id="_35">第二步：候选时刻<a class="toc-link" href="#_35" title="Permanent link"> ¶</a></h4>
-<p>宽度 $w(t) = x_{\max}(t) - x_{\min}(t)$ 和高度 $h(t) = y_{\max}(t) - y_{\min}(t)$ 都是分段线性的凸函数。</p>
-<p>面积 $S(t) = w(t) \cdot h(t)$ 在每个分段内是<strong>二次函数</strong> $at^2 + bt + c$。</p>
+<p>宽度 <span class="math-source">$w(t) = x_{\max}(t) - x_{\min}(t)$</span> 和高度 <span class="math-source">$h(t) = y_{\max}(t) - y_{\min}(t)$</span> 都是分段线性的凸函数。</p>
+<p>面积 <span class="math-source">$S(t) = w(t) \cdot h(t)$</span> 在每个分段内是<strong>二次函数</strong> <span class="math-source">$at^2 + bt + c$</span>。</p>
 <p>最小值一定出现在以下位置之一：</p>
 <ol>
-<li><strong>$t = 0$</strong>（初始时刻）</li>
-<li><strong>分段边界点</strong>：即某两个直线相交的时刻（$x_{\max}$、$x_{\min}$、$y_{\max}$、$y_{\min}$ 的内部交点）</li>
-<li><strong>二次函数顶点</strong>：在某个分段内，若 $a &gt; 0$，顶点 $t = -\frac{b}{2a}$ 可能落在区间内</li>
+<li><strong><span class="math-source">$t = 0$</span></strong>（初始时刻）</li>
+<li><strong>分段边界点</strong>：即某两个直线相交的时刻（<span class="math-source">$x_{\max}$</span>、<span class="math-source">$x_{\min}$</span>、<span class="math-source">$y_{\max}$</span>、<span class="math-source">$y_{\min}$</span> 的内部交点）</li>
+<li><strong>二次函数顶点</strong>：在某个分段内，若 <span class="math-source">$a &gt; 0$</span>，顶点 <span class="math-source">$t = -\frac{b}{2a}$</span> 可能落在区间内</li>
 </ol>
-<p>由于每个极值最多由 3 条直线决定（R/L/UD 或 U/D/RL），分段点数量是 $O(1)$ 的，总候选时刻约 20~30 个。</p>
+<p>由于每个极值最多由 3 条直线决定（R/L/UD 或 U/D/RL），分段点数量是 <span class="math-source">$O(1)$</span> 的，总候选时刻约 20~30 个。</p>
 <h4 id="_36">第三步：实现<a class="toc-link" href="#_36" title="Permanent link"> ¶</a></h4>
 <p>实际实现中，我们可以直接枚举所有候选时刻，计算面积取最小值。候选时刻集合：</p>
 <ul>
-<li>$t = 0$</li>
-<li>对于 $x_{\max}$ 的三条直线，两两求交点（若交点在 $t \ge 0$）</li>
-<li>对 $x_{\min}$、$y_{\max}$、$y_{\min}$ 同理</li>
-<li>在每两个相邻候选时刻之间，取中点 $t_{\text{mid}}$ 计算面积并检查二次函数的顶点</li>
+<li><span class="math-source">$t = 0$</span></li>
+<li>对于 <span class="math-source">$x_{\max}$</span> 的三条直线，两两求交点（若交点在 <span class="math-source">$t \ge 0$</span>）</li>
+<li>对 <span class="math-source">$x_{\min}$</span>、<span class="math-source">$y_{\max}$</span>、<span class="math-source">$y_{\min}$</span> 同理</li>
+<li>在每两个相邻候选时刻之间，取中点 <span class="math-source">$t_{\text{mid}}$</span> 计算面积并检查二次函数的顶点</li>
 </ul>
 <p>更简单的做法：由于候选时刻很少，直接枚举所有候选时刻 + 每个区间的几个采样点即可。</p>
 <blockquote>
-<p><strong>注意</strong>：用 <code>double</code> 计算，输出时保留足够精度。绝对/相对误差在 $10^{-9}$ 以内即可。</p>
+<p><strong>注意</strong>：用 <code>double</code> 计算，输出时保留足够精度。绝对/相对误差在 <span class="math-source">$10^{-9}$</span> 以内即可。</p>
 </blockquote>
 <h3 id="_37">示例代码<a class="toc-link" href="#_37" title="Permanent link"> ¶</a></h3>
 <h4 id="java_5">Java<a class="toc-link" href="#java_5" title="Permanent link"> ¶</a></h4>
@@ -1628,21 +1207,21 @@
 </tbody>
 </table>
 <h3 id="_38">题目大意<a class="toc-link" href="#_38" title="Permanent link"> ¶</a></h3>
-<p>给定两个正整数 $a$ 和 $b$，求 $a^b$ 的<strong>个位数</strong>。</p>
+<p>给定两个正整数 <span class="math-source">$a$</span> 和 <span class="math-source">$b$</span>，求 <span class="math-source">$a^b$</span> 的<strong>个位数</strong>。</p>
 <h3 id="_39">约束<a class="toc-link" href="#_39" title="Permanent link"> ¶</a></h3>
 <ul>
-<li>$1 \le a \le 114514$</li>
-<li>$1 \le b \le 1919810$</li>
+<li><span class="math-source">$1 \le a \le 114514$</span></li>
+<li><span class="math-source">$1 \le b \le 1919810$</span></li>
 </ul>
 <h3 id="_40">思路<a class="toc-link" href="#_40" title="Permanent link"> ¶</a></h3>
 <h4 id="_41">核心观察<a class="toc-link" href="#_41" title="Permanent link"> ¶</a></h4>
-<p>个位数只和 $a$ 的个位数有关。设 $d = a \bmod 10$，问题转化为求 $d^b \bmod 10$。</p>
+<p>个位数只和 <span class="math-source">$a$</span> 的个位数有关。设 <span class="math-source">$d = a \bmod 10$</span>，问题转化为求 <span class="math-source">$d^b \bmod 10$</span>。</p>
 <h4 id="_42">个位数的循环规律<a class="toc-link" href="#_42" title="Permanent link"> ¶</a></h4>
-<p>观察 $0 \sim 9$ 的幂次个位数：</p>
+<p>观察 <span class="math-source">$0 \sim 9$</span> 的幂次个位数：</p>
 <table>
 <thead>
 <tr>
-<th>$d$</th>
+<th><span class="math-source">$d$</span></th>
 <th>幂次序列（个位）</th>
 <th>周期</th>
 </tr>
@@ -1702,19 +1281,19 @@
 </table>
 <h4 id="_43">算法<a class="toc-link" href="#_43" title="Permanent link"> ¶</a></h4>
 <ol>
-<li>取 $d = a \bmod 10$</li>
-<li>若 $d \in {0, 1, 5, 6}$：答案为 $d$（周期为 1）</li>
-<li>若 $d \in {4, 9}$（周期为 2）：计算 $b \bmod 2$，查表</li>
-<li>若 $d \in {2, 3, 7, 8}$（周期为 4）：计算 $b \bmod 4$，查表</li>
+<li>取 <span class="math-source">$d = a \bmod 10$</span></li>
+<li>若 <span class="math-source">$d \in \{0, 1, 5, 6\}$</span>：答案为 <span class="math-source">$d$</span>（周期为 1）</li>
+<li>若 <span class="math-source">$d \in \{4, 9\}$</span>（周期为 2）：计算 <span class="math-source">$b \bmod 2$</span>，查表</li>
+<li>若 <span class="math-source">$d \in \{2, 3, 7, 8\}$</span>（周期为 4）：计算 <span class="math-source">$b \bmod 4$</span>，查表</li>
 </ol>
 <blockquote>
-<p>注意：当 $b \bmod 4 = 0$ 时，实际对应周期中的第 4 个位置（即 $b \bmod 4 = 0 \rightarrow$ 取 $d^4 \bmod 10$）</p>
+<p>注意：当 <span class="math-source">$b \bmod 4 = 0$</span> 时，实际对应周期中的第 4 个位置（即 <span class="math-source">$b \bmod 4 = 0 \rightarrow$</span> 取 <span class="math-source">$d^4 \bmod 10$</span>）</p>
 </blockquote>
 <h4 id="_44">另一种通用方法：快速幂<a class="toc-link" href="#_44" title="Permanent link"> ¶</a></h4>
-<p>由于 $b \le 1919810$（约 $2 \times 10^6$），直接做快速幂取模 10 也完全可行，代码更简洁：</p>
+<p>由于 <span class="math-source">$b \le 1919810$</span>（约 <span class="math-source">$2 \times 10^6$</span>），直接做快速幂取模 10 也完全可行，代码更简洁：</p>
 <ul>
 <li>快速幂：每次将指数折半，底数平方取模 10</li>
-<li>时间复杂度 $O(\log b) \approx 21$ 次迭代</li>
+<li>时间复杂度 <span class="math-source">$O(\log b) \approx 21$</span> 次迭代</li>
 </ul>
 <h3 id="_45">示例代码<a class="toc-link" href="#_45" title="Permanent link"> ¶</a></h3>
 <h4 id="java_6">Java（查表法）<a class="toc-link" href="#java_6" title="Permanent link"> ¶</a></h4>
@@ -1917,152 +1496,207 @@
 <li><strong>E</strong> 是经典 0/1 背包的巧妙变体——关键在于理解&rdquo;最后一道菜可以超时&rdquo;</li>
 <li><strong>F</strong> 需要将几何问题转化为代数问题，利用分段线性的性质枚举候选解</li>
 <li><strong>G</strong> 是个位数周期的经典应用，是快速幂取模的入门好题</li>
-</ul></div>
-            </article>
+</ul></article><nav class="grid-2 post-navigation" aria-label="相邻文章"><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="2026年08月14日日记.html"><small>← 上一篇</small><strong>日记 2026年8月14日</strong></a><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="2026年08月13日日记.html"><small>下一篇 →</small><strong>日记 2026年8月13日</strong></a></nav>
+<section class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out comments" aria-labelledby="comments-heading"><h2 id="comments-heading">交流与讨论</h2><div class="comment-list" id="comment-list" aria-live="polite"><p class="muted">评论加载中…</p></div><button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" id="retry-comments" type="button" hidden>重新加载评论</button><form class="comment-form" id="comment-form"><div class="grid-2"><label class="field">你的称呼<input name="name" autocomplete="nickname" maxlength="40" required class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" placeholder="如何称呼你"></label><label class="field">邮箱（选填）<input name="email" type="email" autocomplete="email" maxlength="120" class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" placeholder="name@example.com"></label></div><label class="field">评论内容<textarea name="content" maxlength="2000" required class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" placeholder="分享你的想法…"></textarea></label><div class="row between"><p class="feedback" id="comment-status" role="status"></p><button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 primary" type="submit">发表评论 →</button></div></form></section></div>
+<aside class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out toc-card" aria-label="文章目录"><h2>本页目录</h2><nav id="article-toc" class="toc-list"><p class="muted">阅读正文，探索更多。</p></nav></aside></div>
+<section class="block-section"><div class="section-heading"><h2>继续阅读</h2></div><div class="grid-3"><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out project-card focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../posts/第114次周练.html"><span class="meta">2026年12月12日</span><h3>114次训练</h3><p>114次训练 总览 题号 难度 题目 核心知识点 复杂度 A 入门（100） 排序文明 排序 $O(n\log n)$ B 入门（200） 三进制文明 进制转换 $O(\lvert s\rvert)$…</p><span class="text-link">阅读全文 →</span></a><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out project-card focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../posts/第110次周练.html"><span class="meta">2026年11月15日</span><h3>第 110 次训练 · 题解</h3><p>第 110 次训练 · 题解 题目总览 题号 难度 题目 核心知识点 复杂度 A 入门（100） 两数之和 输入输出、long long $O(1)$ B 普及-（200…</p><span class="text-link">阅读全文 →</span></a><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out project-card focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../posts/第104次周练.html"><span class="meta">2026年10月03日</span><h3>第 104 次训练 · 题解</h3><p>新生周赛 · ABC 七题题解 共 7 题，难度 100 / 100 / 200 / 200 / 200 / 300 / 475，全部选自 AtCoder ABC 真题。…</p><span class="text-link">阅读全文 →</span></a></div></section></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><strong>YHSome的神秘空间</strong><p>让每一次记录，都成为下一步的积累。</p><small>© 2026 · Powered by OpenBlogger</small></div><div class="footer-links"><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../directory.html">文章归档</a><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../readmes.html">项目文档</a><span>全站访问 <strong id="global-count">—</strong></span><span>本页阅读 <strong id="page-count">—</strong></span><span>访客 <strong id="unique-count">—</strong></span></div></div></footer>
 
-            <nav class="article-nav">
-                
-                <a href="2026年08月14日日记.html" class="nav-prev">
-                    <div class="nav-label">← 上一篇</div>
-                    <div class="nav-title">日记 2026年8月14日</div>
-                </a>
-                
-                
-                <a href="2026年08月13日日记.html" class="nav-next">
-                    <div class="nav-label">下一篇 →</div>
-                    <div class="nav-title">日记 2026年8月13日</div>
-                </a>
-                
-            </nav>
+<script>window.ViewerConfig = { user: "aaaaa", secret: "d1bdf09a" };</script>
+<script src="../js/viewer/counter.js"></script>
+<script src="../js/viewer/unique.js"></script>
+<script src="../js/viewer/global.js"></script>
+<script src="../js/viewer/comment.js"></script>
 
-            
-            <!-- 评论区（与正文同宽） -->
-            <section class="comment-section">
-                <h3>💬 评论 (<span id="commentCount">0</span>)</h3>
-                <div class="comment-form" id="commentForm">
-                    <div class="row">
-                        <input type="text" id="cName" placeholder="昵称" maxlength="30">
-                        <input type="email" id="cEmail" placeholder="邮箱（选填）">
-                    </div>
-                    <textarea id="cContent" placeholder="说点什么吧…" maxlength="1000"></textarea>
-                    <button id="cSubmit">发表评论</button>
-                </div>
-                <div class="comment-list" id="commentList">
-                    <div class="comment-empty">加载中…</div>
-                </div>
-            </section>
-            
-        </main>
+<script>(() => {
+  'use strict';
+  const buttonClass = 'btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-150 ease-out';
+  const focusClass = 'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2';
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('[data-site-icon]').forEach(img => {
+    function fallback() { img.hidden = true; img.nextElementSibling.hidden = false; }
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+  });
+  function renderMath() {
+    if (!window.renderMathInElement) return;
+    document.querySelectorAll('.prose,[data-math],.project-card>p').forEach(element => {
+      renderMathInElement(element, {
+        delimiters: [
+          {left:'$$', right:'$$', display:true},
+          {left:'\\[', right:'\\]', display:true},
+          {left:'\\(', right:'\\)', display:false},
+          {left:'$', right:'$', display:false}
+        ],
+        throwOnError:false, trust:false, strict:'ignore'
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderMath, {once:true});
+  else renderMath();
+  const menu = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+    nav.classList.toggle('is-open', open);
+  });
+  nav?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      nav.classList.remove('is-open');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', '展开导航');
+      menu.focus();
+    }
+  });
 
-        <!-- 右栏：弹幕 -->
-        
-        <aside class="danmaku-col" id="danmakuBar">
-            <div class="danmaku-sticky">
-                <div class="danmaku-widget">
-                    <div class="widget-title">💬 精选发言</div>
-                    <div class="danmaku-track">
-                        <div class="danmaku-scroll" id="danmakuScroll">
-                            <div class="danmaku-item"><div class="dm-author">加载中…</div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </aside>
-        
-    </div>
-
-    <button class="back-to-top" id="backToTop" title="返回顶部" aria-label="返回顶部">↑</button>
-
-    <footer class="footer">
-        <div class="footer-stats" id="footerStats">
-            <span class="stat">🌐 <strong id="vGlobal">…</strong> 次全站浏览</span><span class="stat-divider">|</span>
-            <span class="stat">👁️ <strong id="vCounter">…</strong> 次阅读</span><span class="stat-divider">|</span>
-            <span class="stat">👤 <strong id="vUnique">…</strong> 位访客</span>
-        </div>
-        <p>Powered by <span>OpenBlogger</span> &copy; 2026</p>
-    </footer>
-
-    <script>
-    /* ═══════════ 粒子背景 ═══════════ */
-    !function(){const c=document.getElementById('particles'),x=c.getContext('2d');let w,h,p=[],N=45,D=120;function R(){w=c.width=innerWidth;h=c.height=innerHeight}R(),addEventListener('resize',R);function G(){return getComputedStyle(document.documentElement).getPropertyValue('--particle-color').trim().split(',').map(Number)}class T{constructor(){this.reset()}reset(){this.x=Math.random()*w;this.y=Math.random()*h;this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;this.r=Math.random()*2+1}update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>w)this.vx*=-1;if(this.y<0||this.y>h)this.vy*=-1}draw(){const[r,g,b]=G();x.beginPath();x.arc(this.x,this.y,this.r,0,Math.PI*2);x.fillStyle=`rgba(${r},${g},${b},0.6)`;x.fill()}}for(let i=0;i<N;i++)p.push(new T);(function A(){x.clearRect(0,0,w,h);const[r,g,b]=G();for(let i=0;i<N;i++){p[i].update();p[i].draw();for(let j=i+1;j<N;j++){const dx=p[i].x-p[j].x,dy=p[i].y-p[j].y,ds=Math.sqrt(dx*dx+dy*dy);if(ds<D){x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.strokeStyle=`rgba(${r},${g},${b},${.12*(1-ds/D)})`;x.lineWidth=.5;x.stroke()}}}requestAnimationFrame(A)})()}();
-
-    /* ═══════════ 深色模式 ═══════════ */
-    !function(){const t=document.getElementById('themeToggle'),b=document.documentElement,s=localStorage.getItem('blog-theme');if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches)){b.classList.add('dark');t.textContent='☀️'}t.addEventListener('click',()=>{const d=b.classList.toggle('dark');t.textContent=d?'☀️':'🌙';localStorage.setItem('blog-theme',d?'dark':'light')})}();
-
-    /* ═══════════ 阅读进度条 ═══════════ */
-    !function(){const bar=document.getElementById('readingProgress');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=h>0?Math.min(100,Math.round(scrollY/h*100))+'%':'0%'})}();
-
-    /* ═══════════ 返回顶部 ═══════════ */
-    !function(){const b=document.getElementById('backToTop');addEventListener('scroll',()=>b.classList.toggle('visible',scrollY>400));b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}();
-
-    /* ═══════════ 页面转场 ═══════════ */
-    !function(){document.body.classList.add('page-entering');addEventListener('load',function(){setTimeout(function(){document.body.classList.remove('page-entering')},700)});addEventListener('pageshow',function(e){if(e.persisted){document.body.classList.remove('page-exiting','page-entering');document.querySelectorAll('*').forEach(function(el){el.style.animation='none';el.offsetHeight;el.style.animation=''})}})}();
-    if(location.protocol!=='file:')!function(){document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h||h[0]==='#'||h.indexOf('://')>0||h.indexOf('//')===0||a.target==='_blank')return;e.preventDefault();document.body.classList.add('page-exiting');setTimeout(function(){location.assign(h)},360)})}();
-    </script>
-
-    
-    <script>window.ViewerConfig={user:'aaaaa',secret:'d1bdf09a'};</script>
-    <script src="../js/viewer/counter.js"></script>
-    <script src="../js/viewer/unique.js"></script>
-    <script src="../js/viewer/global.js"></script>
-    <script src="../js/viewer/comment.js"></script>
-    <script>
-    (function(){
-        Viewer.getGlobalCount().then(function(n){var e=document.getElementById('vGlobal');if(e)e.innerHTML=n.toLocaleString()});
-        getVisitCount().then(function(n){var e=document.getElementById('vCounter');if(e)e.innerHTML=n.toLocaleString()});
-        Viewer.getUniqueCount().then(function(r){var e=document.getElementById('vUnique');if(e)e.innerHTML=r.count.toLocaleString()});
-        
-        /* ═══════════ 评论系统 ═══════════ */
-        var list=document.getElementById('commentList'),countEl=document.getElementById('commentCount'),
-            form=document.getElementById('commentForm'),nameEl=document.getElementById('cName'),
-            emailEl=document.getElementById('cEmail'),contentEl=document.getElementById('cContent'),
-            submitBtn=document.getElementById('cSubmit');
-        function fmtTime(iso){var d=new Date(iso),p=function(n){return n<10?'0'+n:n};
-            return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
-        function renderComments(comments){
-            if(!comments||!comments.length){list.innerHTML='<div class="comment-empty">还没有评论，来说点什么吧 🎉</div>';countEl.textContent='0';return}
-            countEl.textContent=comments.length;
-            list.innerHTML=comments.slice().reverse().map(function(c){
-                return '<div class="comment-card"><div class="comment-header"><span class="comment-author">'+
-                    (c.name||'匿名').replace(/</g,'&lt;')+'</span><span class="comment-time">'+fmtTime(c.time)+'</span></div>'+
-                    '<div class="comment-body">'+(c.content||'').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div></div>';
-            }).join('');
+  document.querySelectorAll('[data-filter-root]').forEach(root => {
+    const search = root.querySelector('input[type="search"]');
+    const tag = root.querySelector('#tag-filter');
+    const year = root.querySelector('#year-filter');
+    const items = [...root.querySelectorAll('[data-item]')];
+    const syncUrl = root.hasAttribute('data-url-filter');
+    function restore() {
+      if (!syncUrl) return;
+      const params = new URLSearchParams(location.search);
+      search.value = params.get('search') || '';
+      if (tag) tag.value = params.get('tag') || '';
+      if (year) year.value = params.get('year') || '';
+    }
+    function filter(writeUrl = false) {
+      const query = search.value.trim().toLocaleLowerCase();
+      let count = 0;
+      items.forEach(item => {
+        const tags = JSON.parse(item.dataset.tags || '[]');
+        const visible = (!query || item.dataset.search.toLocaleLowerCase().includes(query)) &&
+          (!tag?.value || tags.includes(tag.value)) && (!year?.value || item.dataset.year === year.value);
+        item.hidden = !visible;
+        if (visible) count++;
+      });
+      root.querySelector('[data-result]').textContent = `显示 ${count} / ${items.length} 项`;
+      root.querySelector('[data-empty]').hidden = count > 0;
+      if (syncUrl && writeUrl) {
+        const url = new URL(location.href);
+        for (const [key, value] of [['search', search.value], ['tag', tag?.value], ['year', year?.value]]) {
+          if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
         }
-        Viewer.loadComments().then(renderComments).catch(function(){list.innerHTML='<div class="comment-error">评论加载失败，请稍后再试</div>'});
-        /* 弹幕：当前页评论滚动 */
-        var danmakuScroll=document.getElementById('danmakuScroll');
-        if(danmakuScroll){
-            function renderDanmaku(comments){
-                if(!comments||!comments.length){
-                    danmakuScroll.innerHTML='<div class="danmaku-item"><div class="dm-author">暂无发言…</div><div class="dm-body">来评论区说点什么吧</div></div>';
-                    return;
-                }
-                var items=comments.map(function(c){
-                    var name=(c.name||'匿名').replace(/</g,'&lt;');
-                    var body=(c.content||'').replace(/</g,'&lt;').substring(0,80);
-                    return '<div class="danmaku-item"><div class="dm-author">'+name+'</div><div class="dm-body">'+body+'</div></div>';
-                });
-                danmakuScroll.innerHTML=items.concat(items).join('');  // 翻倍无缝循环
-            }
-            Viewer.loadComments().then(renderDanmaku).catch(function(){});
-            // 提交评论后 3s 刷新弹幕
-            submitBtn.addEventListener('click',function(){
-                setTimeout(function(){Viewer.loadComments().then(renderDanmaku).catch(function(){});},3000);
-            });
-        }
-        submitBtn.addEventListener('click',function(){
-            var name=nameEl.value.trim(),content=contentEl.value.trim();
-            if(!name){nameEl.focus();return}
-            if(!content){contentEl.focus();return}
-            submitBtn.disabled=true;submitBtn.textContent='提交中…';
-            Viewer.submitComment({name:name,email:emailEl.value.trim(),content:content}).then(function(c){
-                contentEl.value='';submitBtn.disabled=false;submitBtn.textContent='发表评论';
-                Viewer.loadComments().then(renderComments);
-            }).catch(function(){submitBtn.disabled=false;submitBtn.textContent='发表评论';alert('提交失败，请稍后重试')});
+        history.replaceState(null, '', url);
+      }
+    }
+    restore(); filter();
+    search.addEventListener('input', () => filter(true));
+    tag?.addEventListener('change', () => filter(true));
+    year?.addEventListener('change', () => filter(true));
+    const form = root.querySelector('form');
+    form?.addEventListener('submit', event => { event.preventDefault(); filter(true); });
+    form?.addEventListener('reset', event => {
+      event.preventDefault();
+      search.value = '';
+      if (tag) tag.value = '';
+      if (year) year.value = '';
+      filter(true);
+    });
+    if (syncUrl) window.addEventListener('popstate', () => { restore(); filter(); });
+  });
+
+  async function copy(text) {
+    if (navigator.clipboard?.writeText) {
+      try { await navigator.clipboard.writeText(text); return; } catch (_) { /* Try local preview fallback. */ }
+    }
+    const previous = document.activeElement;
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.append(textarea);
+    textarea.select();
+    try { if (!document.execCommand('copy')) throw new Error('copy failed'); }
+    finally { textarea.remove(); previous?.focus(); }
+  }
+  document.getElementById('share-link')?.addEventListener('click', async () => {
+    const status = document.getElementById('share-status');
+    try { await copy(location.href); status.textContent = '文章链接已复制。'; }
+    catch (_) { status.textContent = '复制失败，请从浏览器地址栏复制链接。'; }
+  });
+  document.querySelectorAll('.prose pre').forEach(pre => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = `${buttonClass} copy-code`; button.textContent = '复制代码';
+    const code = pre.querySelector('code')?.textContent || pre.textContent;
+    button.setAttribute('aria-label', '复制此代码块');
+    button.addEventListener('click', async () => {
+      try { await copy(code); button.textContent = '已复制'; }
+      catch (_) { button.textContent = '复制失败'; }
+      setTimeout(() => { button.textContent = '复制代码'; }, 1500);
+    });
+    pre.append(button);
+  });
+  const article = document.getElementById('article-body');
+  if (article) {
+    const words = article.textContent.replace(/\s/g, '').length;
+    document.getElementById('read-time').textContent = `${words.toLocaleString()} 字 · 约 ${Math.max(1, Math.ceil(words / 400))} 分钟`;
+    const headings = [...article.querySelectorAll('h2,h3')];
+    const toc = document.getElementById('article-toc');
+    if (headings.length) toc.replaceChildren();
+    headings.forEach((heading, i) => {
+      if (!heading.id) heading.id = `section-${i + 1}`;
+      const link = document.createElement('a');
+      link.href = `#${encodeURIComponent(heading.id)}`; link.textContent = heading.textContent;
+      link.className = `${focusClass}${heading.tagName === 'H3' ? ' sub' : ''}`;
+      toc.append(link);
+    });
+  }
+
+  const viewer = window.Viewer || {};
+  function count(id, load, extract = value => value) {
+    const node = document.getElementById(id);
+    if (node && load) Promise.resolve().then(load).then(value => {
+      const number = Number(extract(value));
+      node.textContent = Number.isFinite(number) ? number.toLocaleString() : '—';
+    }).catch(() => { node.textContent = '—'; });
+  }
+  count('global-count', viewer.getGlobalCount);
+  count('page-count', window.getVisitCount);
+  count('unique-count', viewer.getUniqueCount, result => result.count);
+
+  const form = document.getElementById('comment-form');
+  if (form) {
+    const list = document.getElementById('comment-list');
+    const status = document.getElementById('comment-status');
+    const retry = document.getElementById('retry-comments');
+    async function loadComments() {
+      retry.hidden = true;
+      try {
+        if (!viewer.loadComments) throw new Error('unavailable');
+        const comments = await viewer.loadComments();
+        list.replaceChildren();
+        if (!comments.length) { const empty = document.createElement('p'); empty.className = 'muted'; empty.textContent = '还没有评论，欢迎分享你的想法。'; list.append(empty); }
+        [...comments].reverse().forEach(comment => {
+          const item = document.createElement('div'); item.className = 'comment-item';
+          const name = document.createElement('strong'); name.textContent = comment.name || '访客';
+          const body = document.createElement('p'); body.textContent = comment.content;
+          item.append(name, body); list.append(item);
         });
-        
-    })();
-    </script>
-    
-</body>
-</html>
+      } catch (_) { list.textContent = '评论暂时加载失败，请稍后重试。'; retry.hidden = false; }
+    }
+    loadComments();
+    retry.addEventListener('click', loadComments);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name')).trim();
+      const content = String(data.get('content')).trim();
+      if (!name || !content) { status.textContent = '请填写称呼和评论内容。'; status.className = 'feedback error'; return; }
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true; button.textContent = '提交中…'; status.textContent = '';
+      try {
+        if (!viewer.submitComment) throw new Error('unavailable');
+        await viewer.submitComment({ name, content, email: String(data.get('email')).trim() });
+        form.elements.content.value = ''; status.textContent = '评论已发表，感谢分享。'; status.className = 'feedback success';
+        await loadComments();
+      } catch (_) { status.textContent = '提交失败，内容已保留，请稍后重试。'; status.className = 'feedback error'; }
+      finally { button.disabled = false; button.textContent = '发表评论 →'; }
+    });
+  }
+})();</script>
+
+</body></html>

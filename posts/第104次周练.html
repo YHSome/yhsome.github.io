@@ -1,0 +1,807 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 104 次训练 · 题解 · YHSome的神秘空间</title>
+<meta name="description" content="新生周赛 · ABC 七题题解 共 7 题，难度 100 / 100 / 200 / 200 / 200 / 300 / 475，全部选自 AtCoder ABC 真题。 每题给出思路、复杂度与 C++ 参考实现；完整的三语言代码见各题 problem.md。 题目总览 题号 难度 题目 核心知识点…">
+<meta name="x-viewer-page-id" content="76">
+<meta name="theme-color" content="#f8fafc">
+<link rel="icon" href="../images/favicon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="../images/favicon.jpg">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<style>/* Local, dependency-free equivalents of the requested Tailwind utilities. */
+:root{color-scheme:light;--blue:#2563eb;--blue-dark:#1d4ed8;--blue-soft:#eff6ff;--ink:#111827;--text:#4b5563;--muted:#6b7280;--line:#e5e7eb;--shadow:0 1px 2px rgb(0 0 0 / .05);--raised:0 4px 8px -2px rgb(15 23 42 / .09);--medium:0 8px 16px -5px rgb(15 23 42 / .12)}
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.7}h1,h2,h3,h4,strong{color:var(--ink)}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(30px,3.3vw,44px);line-height:1.3;letter-spacing:-.035em;font-weight:700}h2{font-size:21px;line-height:1.5;letter-spacing:-.02em}h3{font-size:17px;line-height:1.55}a{color:inherit;text-decoration:none;font-weight:500;border-radius:8px;transition:color 150ms ease-out}a:hover{color:var(--blue)}button,input,select,textarea{font:inherit;border-radius:8px}button,select,summary{cursor:pointer}button{font-weight:600}svg{display:block;flex-shrink:0}button:disabled{opacity:.55;cursor:wait}button:disabled:hover{transform:none}img{max-width:100%;height:auto;border-radius:8px}::placeholder{color:#9ca3af}
+/* Two-pixel blue ring with a two-pixel white offset on every focusable element,
+   including links and controls supplied by rendered Markdown. */
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable],audio,video,iframe):focus{outline:2px solid #3b82f6;outline-offset:2px;box-shadow:0 0 0 2px #fff;border-radius:8px}
+.shell{width:min(1200px,calc(100% - 64px));margin-inline:auto}.site-header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;line-height:1.4;color:var(--ink)}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:.13em;margin-top:5px}.brand .icon-box{background:var(--blue);color:white;width:40px;height:40px}.site-nav{display:flex;align-items:center;gap:6px}.nav-link{padding:10px 13px;font-size:13px;font-weight:500;white-space:nowrap}.nav-link:hover,.nav-link.selected{background:var(--blue-soft);color:var(--blue-dark)}.menu-toggle{display:none!important}.main-section{padding-block:64px 96px;min-height:65vh}.skip-link{position:absolute;top:-100px;left:24px;z-index:5;background:white}.skip-link:focus{top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:24px;transition:transform 200ms ease-out,box-shadow 200ms ease-out}.card:hover{transform:translateY(-2px);box-shadow:var(--medium)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:10px 18px;background:#fff;color:#374151;border:1px solid #d1d5db;border-radius:8px;box-shadow:var(--shadow);font-weight:600;font-size:13px;transition:all 150ms ease-out}.btn:hover{transform:translateY(-2px);box-shadow:var(--raised);background:#f9fafb;color:var(--ink)}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}button:active,.btn:active{transform:translateY(0) scale(.98);box-shadow:var(--shadow)}button:not(.btn){box-shadow:var(--shadow);transition:all 150ms ease-out}button:not(.btn):hover{transform:translateY(-2px);box-shadow:var(--raised)}button:not(.btn):active{transform:translateY(0) scale(.98);box-shadow:var(--shadow)}
+.icon-box{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--blue-soft);color:var(--blue);border-radius:8px;transition:all 200ms ease-out}.icon-box svg{transition:color 200ms ease-out}.icon-box:hover{background:#3b82f6;transform:scale(1.1)}.icon-box:hover svg{color:#fff}.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:24px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue-dark);text-transform:uppercase}.eyebrow::before{content:"";width:6px;height:6px;background:var(--blue);border-radius:8px}.muted,.meta{color:var(--muted)}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:8px;background:#f9fafb;border:1px solid var(--line);padding:4px 10px;color:var(--text);font-size:11px;border-radius:8px;font-weight:500}.chip:hover{background:var(--blue-soft);color:var(--blue-dark)}.count{font-variant-numeric:tabular-nums;color:var(--muted)}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.section-heading p{font-size:12px;color:var(--muted);margin-top:4px}.text-link,.read-link{color:var(--blue-dark);font-size:12px;font-weight:600;white-space:nowrap}.read-link span{margin-left:6px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.page-heading{margin-bottom:32px}.page-heading h1{margin-top:12px}.page-heading p{margin-top:16px;font-size:15px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);padding:40px;gap:48px;align-items:center;position:relative;overflow:hidden}.hero h1{margin-top:20px;max-width:620px}.hero-copy>p{margin-top:18px;max-width:500px;font-size:15px;line-height:1.9}.hero .actions{margin-top:28px}.hero-note{border-left:1px solid var(--line);padding-left:36px}.hero-note-label{font-size:11px;letter-spacing:.15em;color:var(--muted);font-weight:600}.hero-note h2{font-size:22px;margin:14px 0 12px;line-height:1.5}.hero-note p{font-size:13px;line-height:1.9}.hero-note .mini-line{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-top:24px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:8px;background:#16a34a}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:24px 0 48px}.stat-card{display:flex;gap:16px;align-items:center}.stat-number{font-size:26px;color:var(--ink);font-weight:650;line-height:1.25;letter-spacing:-.03em}.stat-label{font-size:12px;color:var(--muted);margin-top:5px}.content-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px}.post-list{display:grid;gap:24px}.post-card h3{margin:12px 0}.post-card h3 a{font-weight:650}.excerpt{font-size:13px;line-height:1.9;margin-bottom:20px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.8em}.sidebar{display:flex;flex-direction:column;gap:24px;min-width:0}.sidebar h2{font-size:15px;margin-bottom:16px}.sidebar p{font-size:13px;line-height:1.9}.sidebar .text-link{display:inline-block;margin-top:20px}.side-list{list-style:none;padding:0;margin:0;display:grid;gap:16px}.side-list li{display:flex;justify-content:space-between;gap:16px;font-size:13px}.side-list a{overflow-wrap:anywhere}.sidebar-note{background:var(--blue-soft);border-color:#dbeafe}.sidebar-note h2{color:var(--blue-dark)}.sidebar-note p{color:#475569}.bottom-action{margin-top:24px;display:flex;justify-content:center}.project-card{display:flex;flex-direction:column;gap:16px;min-width:0}.project-card h3{overflow-wrap:anywhere}.project-card>p{font-size:13px;line-height:1.9;flex:1}.project-card .meta{margin-top:auto}.block-section{margin-top:48px}.toolbar{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:24px}.field{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:500}.field.grow{flex:1;min-width:180px}input,select,textarea{background:#f9fafb;border:1px solid #d1d5db;padding:11px 13px;min-height:44px;color:var(--ink);width:100%;transition:border-color 150ms ease-out}select{min-width:140px}textarea{resize:vertical;min-height:130px}.results-line{font-size:12px;color:var(--muted);margin:0 0 16px}.empty{padding:48px 24px;text-align:center;color:var(--muted)}[hidden]{display:none!important}.tag-section summary{font-weight:600;color:var(--ink);padding:4px}.tag-section .tag-posts{display:grid;gap:16px;margin-top:24px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{background:#f9fafb;color:var(--muted);font-weight:500}td,th{padding:16px 20px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fafb}.event-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}.event-card h3{font-size:15px;overflow-wrap:anywhere}.event-card p{margin:8px 0;font-size:13px;overflow-wrap:anywhere}.event-card .meta{margin-top:8px}.document-card summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}.document-card summary::after{content:"＋";color:var(--blue);font-size:20px}.document-card[open] summary::after{content:"−"}.document-card h2{font-size:18px}.document-card .prose{margin-top:24px;border-top:1px solid var(--line);padding-top:24px}
+.breadcrumb{font-size:12px;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}.article-head{padding:32px;margin-bottom:24px}.article-head h1{margin:16px 0 20px;font-size:clamp(26px,3vw,38px);overflow-wrap:anywhere}.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start}.article-main{min-width:0}.toc-card{position:sticky;top:24px}.toc-card h2{font-size:15px;margin-bottom:16px}.toc-list{display:grid;gap:10px;font-size:12px;max-height:65vh;overflow:auto;padding:4px}.toc-list .sub{padding-left:12px}.prose{font-size:16px;line-height:1.9;overflow-wrap:anywhere;color:#374151}.prose>:first-child{margin-top:0}.prose>:last-child{margin-bottom:0}.prose h1,.prose h2,.prose h3,.prose h4{margin:1.7em 0 .7em;line-height:1.5;scroll-margin-top:24px;letter-spacing:-.02em}.prose h1{font-size:28px}.prose h2{font-size:24px}.prose h3{font-size:20px}.prose p,.prose ul,.prose ol,.prose pre,.prose blockquote,.prose table{margin:1.2em 0}.prose li{margin:.4em 0}.prose a{color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px}.prose blockquote{padding:16px 24px;border-left:3px solid #93c5fd;border-radius:8px;background:#eff6ff;margin-inline:0;color:var(--text)}.prose blockquote p{margin:0}.prose code{font-family:Consolas,"SFMono-Regular",monospace;font-size:.87em;background:#f3f4f6;padding:3px 6px;border-radius:8px}.prose pre{padding:24px;background:#f9fafb;border:1px solid var(--line);border-radius:8px;overflow:auto;line-height:1.7;position:relative}.prose pre code{background:transparent;padding:0;color:#1f2937}.prose pre:has(.copy-code){padding-top:64px}.copy-code{position:absolute;right:12px;top:12px}.prose table{display:block;max-width:100%;overflow-x:auto;border-radius:8px}.prose th,.prose td{border:1px solid var(--line);padding:12px 16px}.prose iframe,.prose video{max-width:100%;border-radius:8px}.prose hr{border:0;border-top:1px solid var(--line);margin:32px 0}.prose .toc{display:none}.post-navigation{margin-top:24px}.post-navigation a{display:block}.post-navigation small{color:var(--muted)}.post-navigation strong{display:block;margin-top:8px}.comments{margin-top:24px}.comments h2{margin-bottom:24px}.comment-form{display:grid;gap:24px;margin-top:24px}.comment-list{display:grid;gap:16px}.comment-item{border:1px solid var(--line);border-radius:8px;padding:16px;background:#f9fafb}.comment-item p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}.feedback{font-size:13px;color:var(--muted)}.feedback.error{color:#dc2626}.feedback.success{color:#15803d}.error-page{text-align:center;padding:64px 24px}.error-number{font-size:96px;line-height:1.1;color:var(--blue);font-weight:700;letter-spacing:-.06em}.error-page h1{margin:24px 0 16px}.error-page .actions{justify-content:center;margin-top:24px}.site-footer{background:#fff;border-top:1px solid var(--line);padding-block:32px}.footer-inner{display:flex;justify-content:space-between;gap:24px;align-items:center}.footer-inner strong{font-size:13px}.footer-inner p{font-size:12px;margin:6px 0}.footer-inner small{font-size:11px;color:var(--muted)}.footer-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;font-size:11px;color:var(--muted)}
+.card{min-width:0}
+.document-card summary>div{min-width:0;overflow-wrap:anywhere}
+.sidebar-note{background:#fff;border-color:var(--line)}
+/* Keep focus indicators immediate instead of transitioning outline width/offset. */
+.btn,button:not(.btn){transition-property:transform,box-shadow,background-color,border-color,color;transition-duration:150ms;transition-timing-function:ease-out}
+@media(min-width:1400px){.main-section{padding-top:96px}}
+@media(max-width:1050px){.header-inner{flex-wrap:wrap;padding-block:20px}.site-nav{flex:1;justify-content:flex-end}.nav-link{padding:9px;font-size:12px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-layout{grid-template-columns:minmax(0,1fr) 250px}.hero{gap:24px;padding:32px}.hero-note{padding-left:24px}.article-layout{grid-template-columns:minmax(0,1fr) 210px}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{width:calc(100% - 32px)}.header-inner{min-height:80px;gap:16px}.brand{font-size:14px}.menu-toggle{display:inline-flex!important}.site-nav{flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;gap:8px}.js .site-nav:not(.is-open){display:none}.main-section{padding-block:64px}.hero{grid-template-columns:1fr;padding:24px}.hero-note{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}.hero-note h2{font-size:19px}.stats-grid{gap:16px;margin-bottom:32px}.stat-card{gap:12px}.stat-card .icon-box{width:36px;height:36px}.stat-number{font-size:23px}.content-layout,.article-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{grid-column:1/-1}.grid-2,.grid-3{grid-template-columns:1fr}.toc-card{position:static;grid-row:1}.toc-list{max-height:200px}.article-head{padding:24px}.prose{font-size:15px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{justify-content:flex-start}.toolbar{align-items:stretch}.toolbar .field{flex:1}.section-heading{align-items:flex-start}.row.between{gap:16px}}
+@media(max-width:420px){.sidebar{grid-template-columns:1fr}.stat-card{padding:24px 16px;align-items:flex-start;flex-direction:column}.brand small{letter-spacing:.08em}.hero .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card:hover,.btn:hover,.icon-box:hover,button:hover{transform:none}}
+@media print{.site-header,.site-footer,.toc-card,.comments,.post-navigation,.copy-code{display:none!important}.shell{width:100%}.main-section{padding:0}.article-layout{display:block}.card{box-shadow:none!important;transform:none!important}.prose pre{white-space:pre-wrap}.article-head{break-after:avoid}}
+/* Maintain the specified p-6 inset on every card at every breakpoint. */
+.card{padding:24px}
+@media(max-width:420px){.stat-number{font-size:18px}}
+.brand-image{object-fit:cover;flex-shrink:0;border:1px solid var(--line);box-shadow:var(--shadow)}
+.site-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;background:#f9fafb;transition:transform 200ms ease-out}
+.site-icon:hover{transform:scale(1.1)}.site-icon img{width:36px;height:36px;object-fit:contain}.site-icon-fallback{font-size:20px;font-weight:600;color:var(--blue-dark)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:4px;max-width:100%}.excerpt .katex{font-size:1em}.prose .katex{font-size:1.05em}.prose .katex-display>.katex{white-space:nowrap}
+.dialog-open{overflow:hidden}.game-dialog{width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:12px;color:var(--text);background:#fff;box-shadow:0 16px 48px rgb(15 23 42 / .18);overflow:auto}
+.game-dialog::backdrop{background:rgb(15 23 42 / .42)}.game-dialog-body{padding:32px;text-align:center}.game-emoji{display:block;font-size:44px;line-height:1.4;margin-bottom:16px}.game-dialog .eyebrow{font-size:10px}.game-dialog h2{font-size:22px;margin-top:16px;line-height:1.6}.game-dialog p{margin-top:16px;line-height:1.9;color:var(--muted)}.game-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.game-never{grid-column:1/-1;color:var(--muted);background:#f9fafb}.game-dialog .btn{white-space:nowrap}
+@media(max-width:420px){.game-dialog-body{padding:24px}.game-dialog h2{font-size:20px}.game-dialog-actions{grid-template-columns:1fr}.game-dialog .btn{width:100%}}</style>
+</head>
+<body class="bg-slate-50">
+<a class="skip-link btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="#main">跳转到正文</a>
+<header class="site-header"><div class="shell header-inner">
+  <a class="brand focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../index.html"><img class="brand-image" src="../images/favicon.jpg" width="40" height="40" alt=""><span>YHSome的神秘空间<small>思考 · 记录 · 分享</small></span></a>
+  <button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 menu-toggle" type="button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="展开导航">☰</button>
+  
+  <nav id="site-nav" class="site-nav" aria-label="主导航"><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../index.html">首页</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 selected" aria-current="page" href="../directory.html">文章目录</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../tags.html">标签</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../resources.html">资源项目</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../updates-page.html">更新动态</a><a class="nav-link focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 "  href="../friendlinks.html">友链</a></nav>
+</div></header>
+<main class="shell main-section" id="main" tabindex="-1">
+<nav class="breadcrumb" aria-label="面包屑导航"><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../index.html">首页</a><span aria-hidden="true">/</span><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../directory.html">文章目录</a><span aria-hidden="true">/</span><span>正文</span></nav>
+<header class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out article-head"><div class="chips"><a class="chip focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../directory.html?tag=gzhu%E4%BB%A3%E7%A0%81%E8%AE%AD%E7%BB%83">gzhu代码训练</a></div><h1>第 104 次训练 · 题解</h1><div class="row between"><div class="meta"><time datetime="2026-10-03">2026年10月03日</time><span>·</span><span>YHSome</span><span>·</span><span id="read-time">阅读记录</span></div><button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" type="button" id="share-link">复制文章链接 ↗</button></div><p class="feedback" id="share-status" role="status"></p></header>
+<div class="article-layout"><div class="article-main"><article class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out prose" id="article-body"><h1 id="abc">新生周赛 · ABC 七题题解<a class="toc-link" href="#abc" title="Permanent link"> ¶</a></h1>
+<blockquote>
+<p>共 7 题，难度 <code>100 / 100 / 200 / 200 / 200 / 300 / 475</code>，全部选自 AtCoder ABC 真题。<br>
+每题给出思路、复杂度与 C++ 参考实现；完整的三语言代码见各题 <code>problem.md</code>。</p>
+</blockquote>
+<h2 id="_1">题目总览<a class="toc-link" href="#_1" title="Permanent link"> ¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>难度</th>
+<th>题目</th>
+<th>核心知识点</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A · 100</td>
+<td>字符串禁令</td>
+<td>字符串长度、取模判断</td>
+<td>ABC 451 A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>A · 100</td>
+<td>画面比例</td>
+<td>整数运算、交叉相乘</td>
+<td>ABC 463 A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>B · 200</td>
+<td>快乐数</td>
+<td><code>while</code>、数位拆解、环判定</td>
+<td>ABC 439 B</td>
+</tr>
+<tr>
+<td>D</td>
+<td>B · 200</td>
+<td>最近的更高者</td>
+<td>数组、二重循环</td>
+<td>ABC 433 B</td>
+</tr>
+<tr>
+<td>E</td>
+<td>B · 200</td>
+<td>幻方</td>
+<td>二维数组、模拟、负数取模</td>
+<td>ABC 436 B</td>
+</tr>
+<tr>
+<td>F</td>
+<td>C · 300</td>
+<td>一维消消乐</td>
+<td>栈、贪心、连锁消除</td>
+<td>ABC 438 C</td>
+</tr>
+<tr>
+<td>G</td>
+<td>E · 475</td>
+<td>黑白格子</td>
+<td>时间戳、树状数组、增量维护</td>
+<td>ABC 461 E</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="a-a-100">A 题 · 字符串禁令（A · 100 分）<a class="toc-link" href="#a-a-100" title="Permanent link"> ¶</a></h2>
+<blockquote>
+<p>来源：ABC 451 A — illegal ｜ <a href="https://atcoder.jp/contests/abc451/tasks/abc451_a">https://atcoder.jp/contests/abc451/tasks/abc451_a</a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标签</td>
+<td>字符串基础、取模</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td>$O(</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">题意<a class="toc-link" href="#_2" title="Permanent link"> ¶</a></h3>
+<p>规定&rdquo;字符串长度是 5 的倍数&rdquo;违法。给一个字符串 <span class="math-source">$S$</span>（长度 <span class="math-source">$1\sim10$</span>，小写字母），判断它是否违法：违法输出 <code>Yes</code>，否则输出 <code>No</code>。</p>
+<h3 id="_3">思路<a class="toc-link" href="#_3" title="Permanent link"> ¶</a></h3>
+<p>直接看长度：<code>len(S) % 5 == 0</code> 就是违法。</p>
+<p>样例里三个字符串分别是 <code>legal</code>（长度 5 → <code>Yes</code>）、<code>atcoder</code>（长度 7 → <code>No</code>）、<code>illegal</code>（长度 7 → <code>No</code>）。<strong>注意第三个</strong>：它只是恰好叫 &ldquo;illegal&rdquo;，长度 7 不是 5 的倍数，答案是 <code>No</code>，考的就是&rdquo;读题而不是望文生义&rdquo;。</p>
+<h3 id="_4">易错点<a class="toc-link" href="#_4" title="Permanent link"> ¶</a></h3>
+<ul>
+<li>看到 <code>illegal</code> 就输出 <code>Yes</code>（题目问的是&rdquo;长度是否违法&rdquo;，与单词本身无关）；</li>
+<li>用 <code>cin &gt;&gt; s</code> 读入即可，行末空白会被自动跳过。</li>
+</ul>
+<h3 id="c">C++ 参考代码<a class="toc-link" href="#c" title="Permanent link"> ¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;Yes&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;No&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr>
+<h2 id="b-a-100">B 题 · 画面比例（A · 100 分）<a class="toc-link" href="#b-a-100" title="Permanent link"> ¶</a></h2>
+<blockquote>
+<p>来源：ABC 463 A — 16:9 ｜ <a href="https://atcoder.jp/contests/abc463/tasks/abc463_a">https://atcoder.jp/contests/abc463/tasks/abc463_a</a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标签</td>
+<td>整数运算、比例判断</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td><span class="math-source">$O(1)$</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">题意<a class="toc-link" href="#_5" title="Permanent link"> ¶</a></h3>
+<p>图片宽 <span class="math-source">$X$</span>、高 <span class="math-source">$Y$</span>（<span class="math-source">$1\le X,Y\le1000$</span>），判断 <span class="math-source">$X:Y$</span> 是否等于 <span class="math-source">$16:9$</span>。</p>
+<h3 id="_6">思路<a class="toc-link" href="#_6" title="Permanent link"> ¶</a></h3>
+<p><span class="math-source">$X:Y=16:9 \iff 9X = 16Y$</span>。用交叉相乘判断即可：</p>
+<ul>
+<li><span class="math-source">$800:450 = 16:9$</span> → <code>Yes</code>；</li>
+<li><span class="math-source">$234:108$</span>：<span class="math-source">$234\times9=2106\ne 108\times16=1728$</span> → <code>No</code>。</li>
+</ul>
+<h3 id="_7">易错点<a class="toc-link" href="#_7" title="Permanent link"> ¶</a></h3>
+<ol>
+<li><strong>用除法 / 近似比较就会错</strong>：整数除法 <code>X / Y == 16 / 9</code> 两边都截断成 1，判定基本全错；带四舍五入或容差的浮点比较（如 <code>fabs(X/Y - 16.0/9) &lt; 0.5</code>）会把 <span class="math-source">$234:108$</span> 误判成 <code>Yes</code>。正确做法是整数交叉相乘 <code>X * 9 == Y * 16</code>。<blockquote>
+<p>题外话，防止有人抬杠：在本题 <span class="math-source">$1\le X,Y\le 1000$</span> 的范围内，<code>(double)X / Y == 16.0 / 9</code> 是<strong>恰好</strong>不会出错的——最接近 <span class="math-source">$16:9$</span> 的 <span class="math-source">$999:562$</span> 与它相差约 <span class="math-source">$2\times10^{-4}$</span>，远大于 <code>double</code> 的分辨率。这是数据范围赏的运气，不是可以依赖的写法。</p>
+</blockquote>
+</li>
+<li>也不要写成 <code>X % 16 == 0 &amp;&amp; Y % 9 == 0</code>：<span class="math-source">$32:18$</span> 满足整除但比值正确应输出 <code>Yes</code>，而 <span class="math-source">$16:18$</span> 也会被误判成 <code>Yes</code>——整除与比例等价不是一回事。</li>
+<li>数据范围很小，<code>X*9</code>、<code>Y*16</code> 最大 9000，<code>int</code> 足够。</li>
+</ol>
+<h3 id="c_1">C++ 参考代码<a class="toc-link" href="#c_1" title="Permanent link"> ¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">Y</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">X</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;Yes&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;No&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr>
+<h2 id="c-b-200">C 题 · 快乐数（B · 200 分）<a class="toc-link" href="#c-b-200" title="Permanent link"> ¶</a></h2>
+<blockquote>
+<p>来源：ABC 439 B — Happy Number ｜ <a href="https://atcoder.jp/contests/abc439/tasks/abc439_b">https://atcoder.jp/contests/abc439/tasks/abc439_b</a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标签</td>
+<td><code>while</code> 循环、数位拆解、判环</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td><span class="math-source">$O(\log N)$</span> 次迭代，每次 <span class="math-source">$O(\log N)$</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">题意<a class="toc-link" href="#_8" title="Permanent link"> ¶</a></h3>
+<p>把正整数 <span class="math-source">$N$</span>（<span class="math-source">$1\le N\le2026$</span>）反复替换成&rdquo;十进制各位数字的平方和&rdquo;，问能否在有限次后得到 <span class="math-source">$1$</span>。例如 <span class="math-source">$2026\to44\to32\to13\to10\to1$</span>，可以。</p>
+<h3 id="_9">思路<a class="toc-link" href="#_9" title="Permanent link"> ¶</a></h3>
+<p>按题意老老实实迭代。关键在于：<strong>这个过程不一定会停</strong>——<span class="math-source">$439$</span> 会进入 <span class="math-source">$37\to58\to89\to145\to42\to20\to4\to16\to37$</span> 的环。</p>
+<p>两种写法都行：</p>
+<ol>
+<li><strong>判环（推荐）</strong>：用一个 <code>vis[ ]</code> 记录出现过的数，一旦某个数第二次出现，说明进入环且永远不会到 1，输出 <code>No</code>；</li>
+<li><strong>限次数</strong>：迭代几百次后仍未到 1 就认为失败（本题数据下也能过，但不如判环严谨）。</li>
+</ol>
+<p>数字的平方和会迅速变小（<span class="math-source">$N\le2026$</span> 时一步之后必 <span class="math-source">$\le 244$</span>），所以数组开几百就够。</p>
+<h3 id="_10">易错点<a class="toc-link" href="#_10" title="Permanent link"> ¶</a></h3>
+<ul>
+<li>死循环：不判环、也不限次数，程序可能跑飞（TLE）；</li>
+<li><code>N=1</code> 本身是快乐数，输出 <code>Yes</code>；</li>
+<li>拆数位时用 <code>while (x &gt; 0) { d = x % 10; ...; x /= 10; }</code>，注意 <span class="math-source">$0$</span> 的情况。</li>
+</ul>
+<h3 id="c_2">C++ 参考代码<a class="toc-link" href="#c_2" title="Permanent link"> ¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vis</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">vis</span><span class="p">[</span><span class="n">x</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vis</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">            </span><span class="n">y</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;Yes&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;No&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr>
+<h2 id="d-b-200">D 题 · 最近的更高者（B · 200 分）<a class="toc-link" href="#d-b-200" title="Permanent link"> ¶</a></h2>
+<blockquote>
+<p>来源：ABC 433 B — Nearest Taller ｜ <a href="https://atcoder.jp/contests/abc433/tasks/abc433_b">https://atcoder.jp/contests/abc433/tasks/abc433_b</a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标签</td>
+<td>一维数组、二重循环、严格比较</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td><span class="math-source">$O(N^2)$</span>（<span class="math-source">$N\le100$</span>，绰绰有余）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">题意<a class="toc-link" href="#_11" title="Permanent link"> ¶</a></h3>
+<p><span class="math-source">$N$</span> 个人从左到右站成一排，第 <span class="math-source">$i$</span> 个人身高 <span class="math-source">$A_i$</span>。对每个人 <span class="math-source">$i$</span>，找出<strong>他左边</strong>比他高的、离他最近的那个人的编号；不存在输出 <code>-1</code>。</p>
+<h3 id="_12">思路<a class="toc-link" href="#_12" title="Permanent link"> ¶</a></h3>
+<p><span class="math-source">$N\le100$</span>，直接暴力：对每个 <span class="math-source">$i$</span>，令 <span class="math-source">$j$</span> 从 <span class="math-source">$i-1$</span> 递减到 <span class="math-source">$1$</span>，第一个满足 <span class="math-source">$A_j&gt;A_i$</span> 的 <span class="math-source">$j$</span> 就是答案（因为越靠左离 <span class="math-source">$i$</span> 越远），找不到就输出 <code>-1</code>。</p>
+<h3 id="_13">易错点<a class="toc-link" href="#_13" title="Permanent link"> ¶</a></h3>
+<ol>
+<li><strong>严格大于</strong>：等于不算更高，样例 2 全相等时答案全是 <code>-1</code>；</li>
+<li>编号从 1 开始，输出共 <span class="math-source">$N$</span> 行；</li>
+<li>第 1 个人左边没人，永远是 <code>-1</code>；</li>
+<li>找的是&rdquo;最近的&rdquo;，所以要从右往左扫（从左往右扫会输出最远的那个人）。</li>
+</ol>
+<h3 id="c_3">C++ 参考代码<a class="toc-link" href="#c_3" title="Permanent link"> ¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ios</span><span class="o">::</span><span class="n">sync_with_stdio</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cin</span><span class="p">.</span><span class="n">tie</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">A</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr>
+<h2 id="e-b-200">E 题 · 幻方（B · 200 分）<a class="toc-link" href="#e-b-200" title="Permanent link"> ¶</a></h2>
+<blockquote>
+<p>来源：ABC 436 B — Magic Square ｜ <a href="https://atcoder.jp/contests/abc436/tasks/abc436_b">https://atcoder.jp/contests/abc436/tasks/abc436_b</a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标签</td>
+<td>二维数组、模拟、负数取模</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td><span class="math-source">$O(N^2)$</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14">题意<a class="toc-link" href="#_14" title="Permanent link"> ¶</a></h3>
+<p><span class="math-source">$N$</span> 为奇数（<span class="math-source">$3\le N\le99$</span>）。先把 <span class="math-source">$1$</span> 写在 <span class="math-source">$(0,\frac{N-1}{2})$</span>（行列下标都从 0 开始），然后重复 <span class="math-source">$N^2-1$</span> 次：</p>
+<p>设上一次写的位置是 <span class="math-source">$(r,c)$</span>、写的数是 <span class="math-source">$k$</span>：<br>
+- 若 <span class="math-source">$((r-1)\bmod N,\ (c+1)\bmod N)$</span> 是空的，就把 <span class="math-source">$k+1$</span> 写在那里；<br>
+- 否则把 <span class="math-source">$k+1$</span> 写在 <span class="math-source">$((r+1)\bmod N,\ c)$</span>。</p>
+<p>输出最终方格（每行 <span class="math-source">$N$</span> 个整数）。</p>
+<h3 id="_15">思路<a class="toc-link" href="#_15" title="Permanent link"> ¶</a></h3>
+<p>这就是经典的&rdquo;罗伯法&rdquo;构造奇数阶幻方，按题面一步步模拟即可，每个数写一次，共 <span class="math-source">$N^2$</span> 步。</p>
+<h3 id="_16">易错点<a class="toc-link" href="#_16" title="Permanent link"> ¶</a></h3>
+<ol>
+<li><strong>负数取模</strong>：C++/Java 里 <code>(r-1) % N</code> 在 <span class="math-source">$r=0$</span> 时得到 <span class="math-source">$-1$</span>，必须写成 <code>((r - 1) % N + N) % N</code>；Python 的 <code>%</code> 天然返回非负，可以直接 <code>(r-1) % N</code>。</li>
+<li><strong>输出格式</strong>：每行 <span class="math-source">$N$</span> 个数用单个空格分隔，行末不要多输出空格（建议写 <code>if (j) cout &lt;&lt; ' ';</code>）。</li>
+<li>判断&rdquo;空&rdquo;：可以初始化为 0（因为要填的是 <span class="math-source">$1\sim N^2$</span>，全为正数）。</li>
+</ol>
+<h3 id="c_4">C++ 参考代码<a class="toc-link" href="#c_4" title="Permanent link"> ¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">a</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">c</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">nr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">r</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">N</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">nc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">nr</span><span class="p">][</span><span class="n">nc</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nr</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nc</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// 注意此时列 c 不变</span>
+<span class="w">        </span><span class="n">a</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">c</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39; &#39;</span><span class="p">;</span>
+<span class="w">            </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr>
+<h2 id="f-c-300">F 题 · 一维消消乐（C · 300 分）<a class="toc-link" href="#f-c-300" title="Permanent link"> ¶</a></h2>
+<blockquote>
+<p>来源：ABC 438 C — 1D puyopuyo ｜ <a href="https://atcoder.jp/contests/abc438/tasks/abc438_c">https://atcoder.jp/contests/abc438/tasks/abc438_c</a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标签</td>
+<td>栈、贪心、连锁消除</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td><span class="math-source">$O(N)$</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_17">题意<a class="toc-link" href="#_17" title="Permanent link"> ¶</a></h3>
+<p>给长度 <span class="math-source">$N$</span>（<span class="math-source">$N\le2\times10^5$</span>）的序列 <span class="math-source">$A$</span>。可以任意多次地选一段<strong>连续 4 个相同</strong>的数删掉（删除后左右拼接，可能继续触发消除）。求最后剩下的长度最小值。</p>
+<h3 id="_18">思路<a class="toc-link" href="#_18" title="Permanent link"> ¶</a></h3>
+<p><strong>栈</strong>。从左到右扫，栈里存 <code>(数值, 连续个数)</code>：</p>
+<ul>
+<li>若当前数与栈顶数值相同，栈顶个数 +1；</li>
+<li>否则压入 <code>(当前数, 1)</code>；</li>
+<li>一旦栈顶个数达到 4，就把这一段弹出（等价于把 4 个同数消掉，左右自动拼在一起）。</li>
+</ul>
+<p>最后栈里所有&rdquo;个数&rdquo;之和就是答案。</p>
+<p>样例 1（<code>1 1 1 4 4 4 4 1 2 3</code>）：压入三个 <code>1</code> → 四个 <code>4</code> 攒够 4 个被弹出 → 再来一个 <code>1</code> 与剩下的三个 <code>1</code> 凑成 4 个又被弹出 → 只剩 <code>2 3</code>，答案 2。</p>
+<p><strong>为什么贪心是对的</strong>：消除 4 个相同的数不会改变它两侧数字之间的&rdquo;可否继续匹配&rdquo;，任何一组可以消的 4 个同数，先消后消都不影响最终结果（消到消不动为止的结果唯一）。可以在小数据上用暴力搜索验证：<code>gen_data.py</code> 里就内置了这个对拍。</p>
+<h3 id="_19">易错点<a class="toc-link" href="#_19" title="Permanent link"> ¶</a></h3>
+<ol>
+<li><strong>朴素做法会超时</strong>：每次真的用数组删除元素，最坏 <span class="math-source">$O(N^2)$</span>，<span class="math-source">$N=2\times10^5$</span> 过不去；</li>
+<li>忘记&rdquo;连锁&rdquo;：弹出之后原来不相邻的两段可能拼成同类，栈的写法恰好自然处理了这一点；</li>
+<li>全是同一个数且个数是 4 的倍数时，答案是 0。</li>
+</ol>
+<h3 id="c_5">C++ 参考代码<a class="toc-link" href="#c_5" title="Permanent link"> ¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">&quot;%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">N</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">st</span><span class="p">;</span><span class="w">   </span><span class="c1">// (值, 连续个数)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">        </span><span class="n">scanf</span><span class="p">(</span><span class="s">&quot;%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">st</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">back</span><span class="p">().</span><span class="n">first</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">back</span><span class="p">().</span><span class="n">second</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">make_pair</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">st</span><span class="p">.</span><span class="n">back</span><span class="p">().</span><span class="n">second</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">pop_back</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">st</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">second</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ans</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr>
+<h2 id="g-e-475">G 题 · 黑白格子（E · 475 分）<a class="toc-link" href="#g-e-475" title="Permanent link"> ¶</a></h2>
+<blockquote>
+<p>来源：ABC 461 E — E-liter ｜ <a href="https://atcoder.jp/contests/abc461/tasks/abc461_e">https://atcoder.jp/contests/abc461/tasks/abc461_e</a><br>
+<strong>本题为防 AK 题</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标签</td>
+<td>时间戳（离线思维）、树状数组、增量维护</td>
+</tr>
+<tr>
+<td>复杂度</td>
+<td><span class="math-source">$O((N+Q)\log Q)$</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_20">题意<a class="toc-link" href="#_20" title="Permanent link"> ¶</a></h3>
+<p><span class="math-source">$N\times N$</span> 的格子初始全白。依次处理 <span class="math-source">$Q$</span> 个操作：</p>
+<ul>
+<li>类型 1：给 <span class="math-source">$R$</span>，把第 <span class="math-source">$R$</span> <strong>行</strong>全部涂黑；</li>
+<li>类型 2：给 <span class="math-source">$C$</span>，把第 <span class="math-source">$C$</span> <strong>列</strong>全部涂白。</li>
+</ul>
+<p>每处理完一个操作，输出当前黑格子的数量。<span class="math-source">$1\le N,Q\le3\times10^5$</span>。</p>
+<h3 id="_21">关键观察<a class="toc-link" href="#_21" title="Permanent link"> ¶</a></h3>
+<p>格子 <span class="math-source">$(r,c)$</span> 的颜色，只取决于<strong>最后一次作用到它的操作</strong>：</p>
+<blockquote>
+<p><span class="math-source">$(r,c)$</span> 是黑 <span class="math-source">$\iff$</span> 最后一次作用到它的操作是&rdquo;行 <span class="math-source">$r$</span> 的涂黑&rdquo;，即 <code>lastRow[r] &gt; lastCol[c]</code>。</p>
+</blockquote>
+<p>（若某行/某列从未被操作过，其时间记为 0；初始全白，所以两个时间都是 0 时是白。）</p>
+<p>直接每次重扫一遍是 <span class="math-source">$O(NQ)$</span>，会超时。注意到答案可以写成</p>
+<p><span class="math-source">$$ans=\sum_{r:\ lastRow[r]&gt;0}\ \#\{\,c:\ lastCol[c] &lt; lastRow[r]\,\}$$</span></p>
+<p>于是<strong>增量维护</strong>：</p>
+<ul>
+<li><code>untouchedCols</code>：从未被类型 2 操作过的列数；</li>
+<li><code>colBIT</code>：按&rdquo;时间&rdquo;为下标，统计每列最后一次被涂白的时间（只收录 <span class="math-source">$&gt;0$</span> 的列）；</li>
+<li><code>rowBIT</code>：同理统计每一行最后一次被涂黑的时间；</li>
+<li><code>ans</code>：当前黑格数，每次操作局部更新。</li>
+</ul>
+<p><strong>类型 1（行 <span class="math-source">$R$</span>，时间 <span class="math-source">$t$</span>）</strong><br>
+该行的贡献要从旧时间换成新时间：</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lastRow</span><span class="o">[</span><span class="n">R</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">untouchedCols</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">colBIT</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">lastRow</span><span class="o">[</span><span class="n">R</span><span class="o">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="o">//</span><span class="w"> </span><span class="n">撤掉旧贡献</span>
+<span class="w">        </span><span class="n">lastRow</span><span class="o">[</span><span class="n">R</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="n">ans</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">untouchedCols</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">colBIT</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">                                </span><span class="o">//</span><span class="w"> </span><span class="n">加上新贡献</span>
+<span class="n">rowBIT</span><span class="p">.</span><span class="k">add</span><span class="p">(</span><span class="n">旧时间</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">);</span><span class="w">  </span><span class="n">rowBIT</span><span class="p">.</span><span class="k">add</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div>
+
+<p>因为&rdquo;最后涂白时间 <span class="math-source">$&lt;$</span> 行操作时间&rdquo;的列，其格子在这一行上是白的。</p>
+<p><strong>类型 2（列 <span class="math-source">$C$</span>，时间 <span class="math-source">$t$</span>）</strong><br>
+这一列所有格子都变白，减掉&rdquo;最后一次涂黑时间晚于该列旧时间&rdquo;的那些行：</p>
+<div class="highlight"><pre><span></span><code><span class="n">ans</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">rowBIT</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rowBIT</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">lastCol</span><span class="o">[</span><span class="n">C</span><span class="o">]</span><span class="p">);</span><span class="w">   </span><span class="o">//</span><span class="w"> </span><span class="n">行时间</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">lastCol</span><span class="o">[</span><span class="n">C</span><span class="o">]</span><span class="w"> </span><span class="n">的行数</span><span class="err">（</span><span class="n">lastCol</span><span class="o">[</span><span class="n">C</span><span class="o">]=</span><span class="mi">0</span><span class="w"> </span><span class="n">时即全部被涂过的行</span><span class="err">）</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lastCol</span><span class="o">[</span><span class="n">C</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">untouchedCols</span><span class="c1">--;  else colBIT.add(lastCol[C], -1);</span>
+<span class="n">lastCol</span><span class="o">[</span><span class="n">C</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span><span class="w">  </span><span class="n">colBIT</span><span class="p">.</span><span class="k">add</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div>
+
+<p>处理完输出 <code>ans</code> 即可。</p>
+<h3 id="_22">正确性<a class="toc-link" href="#_22" title="Permanent link"> ¶</a></h3>
+<p><code>ans</code> 始终等于 <span class="math-source">$\sum_{r}\#\{c:\ lastCol[c]&lt;lastRow[r]\}$</span>，而这恰好等于黑格总数：每个格子 <span class="math-source">$(r,c)$</span> 恰好在 <code>lastRow[r] &gt; lastCol[c]</code> 时为黑。类型 1 只改变了行 <span class="math-source">$R$</span> 的最后一个时间，类型 2 只改变了列 <span class="math-source">$C$</span> 的最后一个时间，因此按上面的方式&rdquo;撤旧加新&rdquo;即可保持不变量。</p>
+<h3 id="_23">易错点<a class="toc-link" href="#_23" title="Permanent link"> ¶</a></h3>
+<ol>
+<li><strong>别每次重算</strong>：<span class="math-source">$O(NQ)$</span> 最大 <span class="math-source">$9\times10^{10}$</span> 次操作，必然超时；本题的落点就是&rdquo;想清楚答案怎么增量维护&rdquo;；</li>
+<li><strong>严格大于</strong>：同一时刻不会同时发生行操作和列操作，所以用 <code>&gt;</code> 还是 <code>&gt;=</code> 都一样，但语义上是&rdquo;最后一次操作是谁&rdquo;，写成 <code>&gt;</code> 更直观；</li>
+<li><strong>溢出</strong>：<span class="math-source">$N$</span> 最大 <span class="math-source">$3\times10^5$</span>，答案最大 <span class="math-source">$9\times10^{10}$</span>，C++ 必须开 <code>long long</code>（题目样例 2 后面的提示 &ldquo;Beware of overflow&rdquo; 就是这个意思）；</li>
+<li>树状数组下标是时间 <span class="math-source">$1\sim Q$</span>，<code>sum(0)</code> 要能正确返回 0；</li>
+<li><code>untouchedCols</code> 只统计&rdquo;从未被类型 2 操作过&rdquo;的列，第一次涂白某列时要减 1。</li>
+</ol>
+<h3 id="c_6">C++ 参考代码<a class="toc-link" href="#c_6" title="Permanent link"> ¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">BIT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">    </span><span class="n">BIT</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">-</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">Q</span><span class="p">;</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">&quot;%d %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Q</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lastRow</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">lastCol</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">BIT</span><span class="w"> </span><span class="n">rowBIT</span><span class="p">(</span><span class="n">Q</span><span class="p">),</span><span class="w"> </span><span class="n">colBIT</span><span class="p">(</span><span class="n">Q</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">untouchedCols</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w">      </span><span class="c1">// 从未被涂白的列数</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">Q</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="w">        </span><span class="n">scanf</span><span class="p">(</span><span class="s">&quot;%d %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lastRow</span><span class="p">[</span><span class="n">R</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">ans</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">untouchedCols</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">colBIT</span><span class="p">.</span><span class="n">sum</span><span class="p">(</span><span class="n">lastRow</span><span class="p">[</span><span class="n">R</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">                </span><span class="n">rowBIT</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">lastRow</span><span class="p">[</span><span class="n">R</span><span class="p">],</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">lastRow</span><span class="p">[</span><span class="n">R</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">            </span><span class="n">rowBIT</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="n">ans</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">untouchedCols</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">colBIT</span><span class="p">.</span><span class="n">sum</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="w">            </span><span class="n">ans</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">rowBIT</span><span class="p">.</span><span class="n">sum</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rowBIT</span><span class="p">.</span><span class="n">sum</span><span class="p">(</span><span class="n">lastCol</span><span class="p">[</span><span class="n">C</span><span class="p">]);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lastCol</span><span class="p">[</span><span class="n">C</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">untouchedCols</span><span class="o">--</span><span class="p">;</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="n">colBIT</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">lastCol</span><span class="p">[</span><span class="n">C</span><span class="p">],</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
+<span class="w">            </span><span class="n">lastCol</span><span class="p">[</span><span class="n">C</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">            </span><span class="n">colBIT</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%lld</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ans</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></article><nav class="grid-2 post-navigation" aria-label="相邻文章"><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="第110次周练.html"><small>← 上一篇</small><strong>第 110 次训练 · 题解</strong></a><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="算法竞赛平台操作指南.html"><small>下一篇 →</small><strong>算法竞赛平台操作指南</strong></a></nav>
+<section class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out comments" aria-labelledby="comments-heading"><h2 id="comments-heading">交流与讨论</h2><div class="comment-list" id="comment-list" aria-live="polite"><p class="muted">评论加载中…</p></div><button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" id="retry-comments" type="button" hidden>重新加载评论</button><form class="comment-form" id="comment-form"><div class="grid-2"><label class="field">你的称呼<input name="name" autocomplete="nickname" maxlength="40" required class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" placeholder="如何称呼你"></label><label class="field">邮箱（选填）<input name="email" type="email" autocomplete="email" maxlength="120" class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" placeholder="name@example.com"></label></div><label class="field">评论内容<textarea name="content" maxlength="2000" required class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" placeholder="分享你的想法…"></textarea></label><div class="row between"><p class="feedback" id="comment-status" role="status"></p><button class="btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm transition-all duration-150 ease-out focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 primary" type="submit">发表评论 →</button></div></form></section></div>
+<aside class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out toc-card" aria-label="文章目录"><h2>本页目录</h2><nav id="article-toc" class="toc-list"><p class="muted">阅读正文，探索更多。</p></nav></aside></div>
+<section class="block-section"><div class="section-heading"><h2>继续阅读</h2></div><div class="grid-3"><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out project-card focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../posts/第114次周练.html"><span class="meta">2026年12月12日</span><h3>114次训练</h3><p>114次训练 总览 题号 难度 题目 核心知识点 复杂度 A 入门（100） 排序文明 排序 $O(n\log n)$ B 入门（200） 三进制文明 进制转换 $O(\lvert s\rvert)$…</p><span class="text-link">阅读全文 →</span></a><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out project-card focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../posts/第110次周练.html"><span class="meta">2026年11月15日</span><h3>第 110 次训练 · 题解</h3><p>第 110 次训练 · 题解 题目总览 题号 难度 题目 核心知识点 复杂度 A 入门（100） 两数之和 输入输出、long long $O(1)$ B 普及-（200…</p><span class="text-link">阅读全文 →</span></a><a class="card rounded-xl bg-white shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 ease-out project-card focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../posts/算法竞赛平台操作指南.html"><span class="meta">2026年09月01日</span><h3>算法竞赛平台操作指南</h3><p>算法竞赛平台操作指南 本指南汇总了 Virtual Judge、AtCoder、洛谷和牛客网的账号注册、团队加入、账号绑定，以及在 Virtual Judge 中提交题目…</p><span class="text-link">阅读全文 →</span></a></div></section></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><strong>YHSome的神秘空间</strong><p>让每一次记录，都成为下一步的积累。</p><small>© 2026 · Powered by OpenBlogger</small></div><div class="footer-links"><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../directory.html">文章归档</a><a class="focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="../readmes.html">项目文档</a><span>全站访问 <strong id="global-count">—</strong></span><span>本页阅读 <strong id="page-count">—</strong></span><span>访客 <strong id="unique-count">—</strong></span></div></div></footer>
+
+<script>window.ViewerConfig = { user: "aaaaa", secret: "d1bdf09a" };</script>
+<script src="../js/viewer/counter.js"></script>
+<script src="../js/viewer/unique.js"></script>
+<script src="../js/viewer/global.js"></script>
+<script src="../js/viewer/comment.js"></script>
+
+<script>(() => {
+  'use strict';
+  const buttonClass = 'btn rounded-lg shadow-sm font-medium hover:-translate-y-0.5 hover:shadow active:scale-[0.98] active:translate-y-0 active:shadow-sm focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-150 ease-out';
+  const focusClass = 'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2';
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('[data-site-icon]').forEach(img => {
+    function fallback() { img.hidden = true; img.nextElementSibling.hidden = false; }
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+  });
+  function renderMath() {
+    if (!window.renderMathInElement) return;
+    document.querySelectorAll('.prose,[data-math],.project-card>p').forEach(element => {
+      renderMathInElement(element, {
+        delimiters: [
+          {left:'$$', right:'$$', display:true},
+          {left:'\\[', right:'\\]', display:true},
+          {left:'\\(', right:'\\)', display:false},
+          {left:'$', right:'$', display:false}
+        ],
+        throwOnError:false, trust:false, strict:'ignore'
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderMath, {once:true});
+  else renderMath();
+  const menu = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+    nav.classList.toggle('is-open', open);
+  });
+  nav?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      nav.classList.remove('is-open');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', '展开导航');
+      menu.focus();
+    }
+  });
+
+  document.querySelectorAll('[data-filter-root]').forEach(root => {
+    const search = root.querySelector('input[type="search"]');
+    const tag = root.querySelector('#tag-filter');
+    const year = root.querySelector('#year-filter');
+    const items = [...root.querySelectorAll('[data-item]')];
+    const syncUrl = root.hasAttribute('data-url-filter');
+    function restore() {
+      if (!syncUrl) return;
+      const params = new URLSearchParams(location.search);
+      search.value = params.get('search') || '';
+      if (tag) tag.value = params.get('tag') || '';
+      if (year) year.value = params.get('year') || '';
+    }
+    function filter(writeUrl = false) {
+      const query = search.value.trim().toLocaleLowerCase();
+      let count = 0;
+      items.forEach(item => {
+        const tags = JSON.parse(item.dataset.tags || '[]');
+        const visible = (!query || item.dataset.search.toLocaleLowerCase().includes(query)) &&
+          (!tag?.value || tags.includes(tag.value)) && (!year?.value || item.dataset.year === year.value);
+        item.hidden = !visible;
+        if (visible) count++;
+      });
+      root.querySelector('[data-result]').textContent = `显示 ${count} / ${items.length} 项`;
+      root.querySelector('[data-empty]').hidden = count > 0;
+      if (syncUrl && writeUrl) {
+        const url = new URL(location.href);
+        for (const [key, value] of [['search', search.value], ['tag', tag?.value], ['year', year?.value]]) {
+          if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+        }
+        history.replaceState(null, '', url);
+      }
+    }
+    restore(); filter();
+    search.addEventListener('input', () => filter(true));
+    tag?.addEventListener('change', () => filter(true));
+    year?.addEventListener('change', () => filter(true));
+    const form = root.querySelector('form');
+    form?.addEventListener('submit', event => { event.preventDefault(); filter(true); });
+    form?.addEventListener('reset', event => {
+      event.preventDefault();
+      search.value = '';
+      if (tag) tag.value = '';
+      if (year) year.value = '';
+      filter(true);
+    });
+    if (syncUrl) window.addEventListener('popstate', () => { restore(); filter(); });
+  });
+
+  async function copy(text) {
+    if (navigator.clipboard?.writeText) {
+      try { await navigator.clipboard.writeText(text); return; } catch (_) { /* Try local preview fallback. */ }
+    }
+    const previous = document.activeElement;
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.append(textarea);
+    textarea.select();
+    try { if (!document.execCommand('copy')) throw new Error('copy failed'); }
+    finally { textarea.remove(); previous?.focus(); }
+  }
+  document.getElementById('share-link')?.addEventListener('click', async () => {
+    const status = document.getElementById('share-status');
+    try { await copy(location.href); status.textContent = '文章链接已复制。'; }
+    catch (_) { status.textContent = '复制失败，请从浏览器地址栏复制链接。'; }
+  });
+  document.querySelectorAll('.prose pre').forEach(pre => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = `${buttonClass} copy-code`; button.textContent = '复制代码';
+    const code = pre.querySelector('code')?.textContent || pre.textContent;
+    button.setAttribute('aria-label', '复制此代码块');
+    button.addEventListener('click', async () => {
+      try { await copy(code); button.textContent = '已复制'; }
+      catch (_) { button.textContent = '复制失败'; }
+      setTimeout(() => { button.textContent = '复制代码'; }, 1500);
+    });
+    pre.append(button);
+  });
+  const article = document.getElementById('article-body');
+  if (article) {
+    const words = article.textContent.replace(/\s/g, '').length;
+    document.getElementById('read-time').textContent = `${words.toLocaleString()} 字 · 约 ${Math.max(1, Math.ceil(words / 400))} 分钟`;
+    const headings = [...article.querySelectorAll('h2,h3')];
+    const toc = document.getElementById('article-toc');
+    if (headings.length) toc.replaceChildren();
+    headings.forEach((heading, i) => {
+      if (!heading.id) heading.id = `section-${i + 1}`;
+      const link = document.createElement('a');
+      link.href = `#${encodeURIComponent(heading.id)}`; link.textContent = heading.textContent;
+      link.className = `${focusClass}${heading.tagName === 'H3' ? ' sub' : ''}`;
+      toc.append(link);
+    });
+  }
+
+  const viewer = window.Viewer || {};
+  function count(id, load, extract = value => value) {
+    const node = document.getElementById(id);
+    if (node && load) Promise.resolve().then(load).then(value => {
+      const number = Number(extract(value));
+      node.textContent = Number.isFinite(number) ? number.toLocaleString() : '—';
+    }).catch(() => { node.textContent = '—'; });
+  }
+  count('global-count', viewer.getGlobalCount);
+  count('page-count', window.getVisitCount);
+  count('unique-count', viewer.getUniqueCount, result => result.count);
+
+  const form = document.getElementById('comment-form');
+  if (form) {
+    const list = document.getElementById('comment-list');
+    const status = document.getElementById('comment-status');
+    const retry = document.getElementById('retry-comments');
+    async function loadComments() {
+      retry.hidden = true;
+      try {
+        if (!viewer.loadComments) throw new Error('unavailable');
+        const comments = await viewer.loadComments();
+        list.replaceChildren();
+        if (!comments.length) { const empty = document.createElement('p'); empty.className = 'muted'; empty.textContent = '还没有评论，欢迎分享你的想法。'; list.append(empty); }
+        [...comments].reverse().forEach(comment => {
+          const item = document.createElement('div'); item.className = 'comment-item';
+          const name = document.createElement('strong'); name.textContent = comment.name || '访客';
+          const body = document.createElement('p'); body.textContent = comment.content;
+          item.append(name, body); list.append(item);
+        });
+      } catch (_) { list.textContent = '评论暂时加载失败，请稍后重试。'; retry.hidden = false; }
+    }
+    loadComments();
+    retry.addEventListener('click', loadComments);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name')).trim();
+      const content = String(data.get('content')).trim();
+      if (!name || !content) { status.textContent = '请填写称呼和评论内容。'; status.className = 'feedback error'; return; }
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true; button.textContent = '提交中…'; status.textContent = '';
+      try {
+        if (!viewer.submitComment) throw new Error('unavailable');
+        await viewer.submitComment({ name, content, email: String(data.get('email')).trim() });
+        form.elements.content.value = ''; status.textContent = '评论已发表，感谢分享。'; status.className = 'feedback success';
+        await loadComments();
+      } catch (_) { status.textContent = '提交失败，内容已保留，请稍后重试。'; status.className = 'feedback error'; }
+      finally { button.disabled = false; button.textContent = '发表评论 →'; }
+    });
+  }
+})();</script>
+
+</body></html>
